@@ -1,0 +1,23 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-varsitychats-dev-160431-authRole",
+      "UnauthRoleArn": "arn:aws:iam::083869224860:role/amplify-varsitychats-dev-160431-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::083869224860:role/amplify-varsitychats-dev-160431-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-varsitychats-dev-160431-deployment",
+      "UnauthRoleName": "amplify-varsitychats-dev-160431-unauthRole",
+      "StackName": "amplify-varsitychats-dev-160431",
+      "StackId": "arn:aws:cloudformation:us-east-1:083869224860:stack/amplify-varsitychats-dev-160431/ef96aae0-fa93-11ef-b536-12fcfb8f9f9b",
+      "AmplifyAppId": "d2m8wy182i4bpq"
+    },
+    "categories": {
+      "auth": {
+        "varsitychatsb304fae9": {}
+      },
+      "storage": {
+        "s3varsitychatsstorage6a479c00": {}
+      }
+    }
+  }
+}

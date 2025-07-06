@@ -1,0 +1,176 @@
+type Seller @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  brand: String
+  products: String
+  reason: String
+  usersID: ID! @index(name: "byUsers")
+  status: String
+}
+
+type Product @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  name: String
+  description: String
+  condition: String
+  images: [String]
+  price: String
+  discount: String
+  delivery: String
+  fee: String
+  collection: String
+  address: String
+  collectionfee: String
+  type: String
+  sizes: [String]
+  tag: String
+  gender: String
+  samedaydelivery: String
+  usersID: ID! @index(name: "byUsers")
+  vibeID: ID! @index(name: "byVibe")
+}
+
+type Vibe @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  name: String
+  gender: String
+  limit: String
+  type: String
+  status: String
+  images: [String]
+  tags: [String]
+  usersID: ID! @index(name: "byUsers")
+  Products: [Product] @hasMany(indexName: "byVibe", fields: ["id"])
+}
+
+type Cart @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  products: [String]
+  usersID: ID! @index(name: "byUsers")
+  checkout: String
+  total: String
+}
+
+type Notification @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  message: String
+  notified: String
+  notifier: String
+  readby: [String]
+  type: String
+}
+
+type Message @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  message: String
+  sender: String
+  receiver: String
+  status: String
+  roomID: ID! @index(name: "byRoom")
+  usersID: ID! @index(name: "byUsers")
+}
+
+type Room @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  firstmember: String
+  secondmember: String
+  status: String
+  Messages: [Message] @hasMany(indexName: "byRoom", fields: ["id"])
+  usersID: ID! @index(name: "byUsers")
+}
+
+type Order @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  pin: String
+  product: String
+  seller: String
+  buyer: String
+  saleid: String
+  usersID: ID! @index(name: "byUsers")
+  colour: [String]
+  size: [String]
+  count: String
+}
+
+type Sale @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  buyer: String
+  seller: String
+  product: String
+  shipping: String
+  delivery: String
+  delivered: String
+  collection: String
+  collected: String
+  pin: String
+  usersID: ID! @index(name: "byUsers")
+  orderid: String
+  colour: [String]
+  size: [String]
+  count: String
+  shippingfrom: String
+  estimatedelivery: String
+  estimatecollection: String
+}
+
+type Review @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  review: String
+  postid: String
+  likes: [String]
+  usersID: ID! @index(name: "byUsers")
+  rating: String
+}
+
+type Rating @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  rating: String
+  postid: String
+  usersID: ID! @index(name: "byUsers")
+}
+
+type Report @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  report: String
+  reporter: String
+  reported: String
+  issueid: String
+  usersID: ID! @index(name: "byUsers")
+}
+
+type Users @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  email: String
+  phone: String
+  address: String
+  profile: String
+  gender: String
+  ethnicity: String
+  birthday: String
+  country: String
+  isFirstLogin: String
+  followers: [String]
+  status: String
+  products: [String]
+  account: String
+  username: String
+  fullname: String
+  interests: [String]
+  Reports: [Report] @hasMany(indexName: "byUsers", fields: ["id"])
+  Ratings: [Rating] @hasMany(indexName: "byUsers", fields: ["id"])
+  Reviews: [Review] @hasMany(indexName: "byUsers", fields: ["id"])
+  Sales: [Sale] @hasMany(indexName: "byUsers", fields: ["id"])
+  Orders: [Order] @hasMany(indexName: "byUsers", fields: ["id"])
+  Rooms: [Room] @hasMany(indexName: "byUsers", fields: ["id"])
+  Messages: [Message] @hasMany(indexName: "byUsers", fields: ["id"])
+  Cart: [Cart] @hasMany(indexName: "byUsers", fields: ["id"])
+  Vibes: [Vibe] @hasMany(indexName: "byUsers", fields: ["id"])
+  Products: [Product] @hasMany(indexName: "byUsers", fields: ["id"])
+  Sellers: [Seller] @hasMany(indexName: "byUsers", fields: ["id"])
+}
+
+type Todo @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  name: String!
+  description: String
+}
+ 
