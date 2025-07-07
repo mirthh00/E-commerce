@@ -161,33 +161,42 @@ useEffect(()=>{
               <p className="ml-2 break-words">R{product.price}</p>
             </div>
 
-            <div className="flex items-baseline">
-              <p className="font-bold">Description:</p>
-              <p className="ml-2 break-words truncate sm:whitespace-normal">
-                {expanded ? product.description : `${product.description.slice(0, 80)}...`}
-              </p>
-            </div>
+          <div className="flex items-baseline">
+  <p className="font-bold">Description:</p>
+  <p
+    className={`ml-2 break-words ${
+      expanded ? 'whitespace-normal' : 'truncate sm:whitespace-normal'
+    }`}
+  >
+    {expanded ? product.description : `${product.description.slice(0, 80)}...`}
+  </p>
+</div>
 <button
-              onClick={() => setExpanded(!expanded)}
-              className="mt-1 text-blue-500 font-bold hover:underline"
-            >
-              {expanded ? "View less" : "View more"}
-            </button>
-            <div className="flex items-baseline">
-              <p className="font-bold">Safety:</p>
-              <p className="ml-2 break-words truncate sm:whitespace-normal">
-                {expanded2
-                  ? `If, for any reason, you don't like your item, you can easily log a same day return or return within 7 days on your profile & get refunded with no hassle. We inspect the quality of products and check for damages before they get sent your way. You will be able to track your order delivery live. Secure checkout powered by trusted payment providers. Buyer protection covers your purchase from click to delivery. 24/7 customer support to help you with any concerns.`
-                  : `If, for any reason, you don't like your item...`}
-              </p>
-            </div>
+  onClick={() => setExpanded(!expanded)}
+  className="mt-1 text-blue-500 font-bold hover:underline"
+>
+  {expanded ? 'View less' : 'View more'}
+</button>
 
-            <button
-              onClick={() => setExpanded2(!expanded2)}
-              className="mt-1 text-blue-500 font-bold hover:underline"
-            >
-              {expanded2 ? "View less" : "View more"}
-            </button>
+<div className="flex items-baseline mt-2">
+  <p className="font-bold">Safety:</p>
+  <p
+    className={`ml-2 break-words ${
+      expanded2 ? 'whitespace-normal' : 'truncate sm:whitespace-normal'
+    }`}
+  >
+    {expanded2
+      ? `If, for any reason, you don't like your item, you can easily log a same day return or return within 7 days on your profile & get refunded with no hassle. We inspect the quality of products and check for damages before they get sent your way. You will be able to track your order delivery live. Secure checkout powered by trusted payment providers. Buyer protection covers your purchase from click to delivery. 24/7 customer support to help you with any concerns.`
+      : `If, for any reason, you don't like your item...`}
+  </p>
+</div>
+<button
+  onClick={() => setExpanded2(!expanded2)}
+  className="mt-1 text-blue-500 font-bold hover:underline"
+>
+  {expanded2 ? 'View less' : 'View more'}
+</button>
+
 
             <div className="flex items-center justify-between mt-4">
               <a href="/report?i=scam">
