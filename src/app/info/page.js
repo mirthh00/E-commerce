@@ -12,11 +12,11 @@ export default function HowItWorks() {
         <section className="space-y-10 text-[16px] leading-relaxed">
         <div>
             <h2 className="text-xl font-semibold mb-2">Firstly why the name and no apps?</h2>
-            <p className="text-xl font-semibold mb-2">
+            <p className="text-xl mb-2">
               The name Bagsit comes from the saying that "Those who want it most, Bags it.", it serves as a reminder to bag the things we want the most in life in this case it can 
               be clothing styles or lifestyle items.
             </p>
-            <p className="text-xl font-semibold mb-2">
+            <p className="text-xl mb-2">
               Bagsit is built to work beautifully on any device — no download needed.
 Shop, save, and check out instantly from your browser.
 We’ll only launch apps when they’re truly worth your time and storage, we're developing apps that will not eat your storage and will be lightweight so hang tight.
@@ -25,7 +25,7 @@ We’ll only launch apps when they’re truly worth your time and storage, we're
           </div>
             <div>
             <h2 className="text-xl font-semibold mb-2">Why few items?</h2>
-            <p className="text-xl font-semibold mb-2">
+            <p className="text-xl mb-2">
               To keep the platform simple and curated, we release new 5 looks daily for both Men and Women. We replace sold out looks fast so check in daily so you do not miss out because our items are limited and will never be made available again once sold out.
             </p>
           
@@ -45,33 +45,33 @@ We’ll only launch apps when they’re truly worth your time and storage, we're
 
           {/* 2 */}
           <div>
-            <h2 className="text-xl font-semibold mb-2">👤 2. Create Your Account (or Check Out as Guest)</h2>
+            <h2 className="text-xl font-semibold mb-2">👤 2. Create Your Account </h2>
             <p>
-              You can sign up with your email, Google, or Apple. Having an account gives you:
+              You can sign up with your email. Having an account gives you:
             </p>
             <ul className="list-disc pl-6 mt-2">
               <li>Order tracking & history</li>
               <li>Faster checkouts</li>
               <li>Returns management</li>
-              <li>Wishlist saving</li>
+           
             </ul>
-            <p className="mt-2">
-              Guest checkout is available — but you’ll miss out on saved info and order tracking.
-            </p>
+         
           </div>
 
           {/* 3 */}
           <div>
-            <h2 className="text-xl font-semibold mb-2">🛒 3. Add to Bag & Checkout</h2>
+            <h2 className="text-xl font-semibold mb-2">🛒 3. Add to cart & Checkout</h2>
+           
             <p>
-              Found something you love? Click “Add to Bag”. Once ready, proceed to checkout and choose:
+              Found something you love? Click “Add to cart”. Once ready, proceed to checkout and choose:
             </p>
             <ul className="list-disc pl-6 mt-2">
-              <li>Secure payment method (e.g. PayFast, Card, Instant EFT)</li>
+              <li>Secure payment method (e.g. PayFast)</li>
               <li>Shipping address</li>
-              <li>Voucher or discount (if you have one)</li>
+              <li>phone number</li>
+            <li>delivery time</li>
             </ul>
-            <p className="mt-2">You'll receive an order confirmation by email right away.</p>
+            <p className="mt-2">You'll see your order appear in trackorders</p>
           </div>
 
           {/* 4 */}
@@ -103,30 +103,13 @@ We’ll only launch apps when they’re truly worth your time and storage, we're
             </p>
           </div>
 
-          {/* 6 */}
-          <div>
-            <h2 className="text-xl font-semibold mb-2">🧾 6. Your Profile & Orders</h2>
-            <p>From your account dashboard, you can:</p>
-            <ul className="list-disc pl-6 mt-2">
-              <li>Track deliveries</li>
-              <li>Manage returns</li>
-              <li>Request new features</li>
-              <li>Update your info</li>
-            </ul>
-          </div>
+         
 
-          {/* 7 */}
-          <div>
-            <h2 className="text-xl font-semibold mb-2">💬 7. Request Features or Help</h2>
-            <p>
-              Feel like we’re missing something? You can suggest features or get support right from your account. Just go to:
-            </p>
-            <p className="mt-2 font-medium">Account → Help & Features → “Request New Feature”</p>
-          </div>
+       
 
           {/* 8 */}
           <div>
-            <h2 className="text-xl font-semibold mb-2">🔐 8. Privacy & Security</h2>
+            <h2 className="text-xl font-semibold mb-2">🔐 6. Privacy & Security</h2>
             <p>
               Your data is protected under South Africa’s POPIA laws. We use encrypted payment gateways and never store sensitive card info.
             </p>
@@ -139,7 +122,7 @@ We’ll only launch apps when they’re truly worth your time and storage, we're
           <div>
             <h2 className="text-xl font-semibold mb-2">✨ That’s It!</h2>
             <p>
-              Bagit.co.za is built to be simple, stylish, and smart. Whether you’re shopping by occasion, color, or just vibing — we’re here to help you look and feel your best.
+              Bagsit.co.za is built to be simple, stylish, and smart. Whether you’re shopping by occasion, color, or just vibing — we’re here to help you look and feel your best.
             </p>
             <p className="mt-4">Let the bagging begin 🛍️</p>
           </div>
