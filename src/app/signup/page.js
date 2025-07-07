@@ -101,7 +101,6 @@ export default function Page() {
     ; // Set the value of email
    };
 
-  const [showPassword, setShowPassword] = useState(false); 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
