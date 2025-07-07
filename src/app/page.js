@@ -188,7 +188,7 @@ const handleSearch = (query) => {
         </Tab>
         <Tab key="music" title="Men">
         <div>
-      <Products me={user} tag="men" searchTags={searchTags}/>
+      <Products me={user} tag="Men" searchTags={searchTags}/>
       </div>
         </Tab>
         {
