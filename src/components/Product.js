@@ -169,7 +169,7 @@ useEffect(()=>{
     </div>):(<img
   src={file}
   alt="Main look"
-  className="w-full h-[300px] object-cover rounded-none shadow-none sm:w-[250px] sm:h-[330px] sm:rounded-xl sm:shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
+  className="w-full h-[300px] object-fill rounded-none shadow-none sm:w-[250px] sm:h-[330px] sm:rounded-xl sm:shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
 />)
     }
     
