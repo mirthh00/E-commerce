@@ -170,7 +170,7 @@ function CartItem({ id, count, cart, client, setError, onOpen, getProductFromCac
      
     };
     fetchProduct();
-  }, [id, getProductFromCache, setPost]);
+  }, []);
 
   const handleChangeNum = async (event) => {
     setLod2(true);
