@@ -425,71 +425,73 @@ if (tokenFromUrl && tokenStored && tokenFromUrl === tokenStored) {
                   </SelectItem>
                 ))}
               </Select>
- <Dropdown>
-      <DropdownTrigger>
-        <Button  variant="bordered" className="capitalize mt-3">
-          See Size Guide
-        </Button>
-      </DropdownTrigger>
-      <DropdownMenu
-        className="max-w-screen-md p-4"
-        aria-label="Size Guide Menu"
-        closeOnSelect={false}
-      >
-        <DropdownItem isReadOnly>
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-center">Size Guide</h3>
-            <p className="text-sm text-center text-gray-500">
-              Based on The North Face international sizing
-            </p>
+<Dropdown>
+  <DropdownTrigger>
+    <Button variant="bordered" className="capitalize mt-3 text-black">
+      See Size Guide
+    </Button>
+  </DropdownTrigger>
 
-            <div className="flex gap-4 justify-center">
-              <select
-                value={gender}
-                onChange={(e) => setGender(e.target.value)}
-                className="p-2 border rounded"
-              >
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-              </select>
+  <DropdownMenu
+    className="max-w-screen-md p-4 bg-white text-black"
+    aria-label="Size Guide Menu"
+    closeOnSelect={false}
+  >
+    <DropdownItem isReadOnly>
+      <div className="space-y-4 text-black">
+        <h3 className="text-lg font-semibold text-center text-black">Size Guide</h3>
+        <p className="text-sm text-center text-black">
+          Based on The North Face international sizing
+        </p>
 
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="p-2 border rounded"
-              >
-                <option value="tops">Tops</option>
-                <option value="bottoms">Bottoms</option>
-                <option value="caps">Caps</option>
-              </select>
-            </div>
+        <div className="flex gap-4 justify-center">
+          <select
+            value={gender}
+            onChange={(e) => setGender(e.target.value)}
+            className="p-2 border rounded text-black bg-white"
+          >
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
 
-            <table className="w-full border text-sm">
-              <thead>
-                <tr className="bg-gray-100">
-                  {Object.keys(selectedData[0]).map((key) => (
-                    <th key={key} className="p-2 border capitalize">
-                      {key}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {selectedData.map((row, i) => (
-                  <tr key={i} className="text-center">
-                    {Object.values(row).map((val, j) => (
-                      <td key={j} className="p-2 border">
-                        {val}
-                      </td>
-                    ))}
-                  </tr>
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="p-2 border rounded text-black bg-white"
+          >
+            <option value="tops">Tops</option>
+            <option value="bottoms">Bottoms</option>
+            <option value="caps">Caps</option>
+          </select>
+        </div>
+
+        <table className="w-full border text-sm text-black bg-white">
+          <thead>
+            <tr className="bg-gray-100 text-black">
+              {Object.keys(selectedData[0]).map((key) => (
+                <th key={key} className="p-2 border capitalize text-black">
+                  {key}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {selectedData.map((row, i) => (
+              <tr key={i} className="text-center text-black">
+                {Object.values(row).map((val, j) => (
+                  <td key={j} className="p-2 border text-black">
+                    {val}
+                  </td>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </DropdownItem>
-      </DropdownMenu>
-    </Dropdown>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </DropdownItem>
+  </DropdownMenu>
+</Dropdown>
+
               <p className=' mt-3' style={{fontSize:12}}>Note: The products will be inspected for quality and damages, if any are found it will be replaced before it gets sent your way.</p>
       {
         lod2 ? (<div className=' my-2' style={{display:'flex',alignItems:'center',justifyContent:'center'}}>
