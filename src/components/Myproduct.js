@@ -126,7 +126,7 @@ export default function Myproduct({post,me}) {
       />
     </div>):(<img
                           src={file}
-                          className="w-[100px] h-[125px] object-cover rounded-lg shadow-sm mr-2"
+                          className="w-[100px] h-[125px] object-fill rounded-lg shadow-sm mr-2"
                           alt="Product"
                         />)
                       }
