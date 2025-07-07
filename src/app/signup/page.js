@@ -100,6 +100,11 @@ export default function Page() {
     setMin(event.target.value.length >= 8)
     ; // Set the value of email
    };
+
+  const [showPassword, setShowPassword] = useState(false); 
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
   
 
   return (
@@ -148,7 +153,38 @@ export default function Page() {
    </>
 
     <input onChange={handleChangeEmail} value={email} className=' ' type='email' placeholder='Enter email' style={{width:'100%',borderRadius:8,backgroundColor:'#f5f5f5',padding:8}} />
-    <input onChange={handleChangePassword} value={password} className=' my-3 ' type='password' placeholder='Enter password' style={{width:'100%',borderRadius:8,backgroundColor:'#f5f5f5',padding:8}} />
+    <div style={{ position: 'relative', width: '100%' }}>
+      <input
+        onChange={handleChangePassword}
+        value={password}
+        className='my-3'
+        type={showPassword ? 'text' : 'password'}
+        placeholder='Enter password'
+        style={{
+          width: '100%',
+          borderRadius: 8,
+          backgroundColor: '#f5f5f5',
+          padding: 8,
+          paddingRight: 40,
+        }}
+      />
+      <button
+        type='button'
+        onClick={togglePasswordVisibility}
+        style={{
+          position: 'absolute',
+          right: 10,
+          top: '50%',
+          transform: 'translateY(-50%)',
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+          fontSize: 14,
+        }}
+      >
+        {showPassword ? 'Hide' : 'Show'}
+      </button>
+    </div>
     {
       password===null || password===''? (null):(
         !spechr ? (<h6 style={{color:'red',fontSize:12}}> Password must have a special character (!@#$%^&*(),.?":{}|)</h6>):(null)
