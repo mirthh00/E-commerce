@@ -172,40 +172,52 @@ function CartItem({ id, count, cart, client, setError, onOpen, getProductFromCac
     fetchProduct();
   }, []);
 
-  const handleChangeNum = async (event) => {
-    setLod2(true);
-    const newCount = parseInt(event.target.value, 10);
-    setNum(newCount);
+  const handleChangeNum = async (newCount) => {
+  setLod2(true);
+  setNum(newCount);
 
-    const updatedProducts = cart.products.filter(pid => pid !== id);
-    for (let i = 0; i < newCount; i++) updatedProducts.push(id);
+  const updatedProducts = cart.products.filter(pid => pid !== id);
+  for (let i = 0; i < newCount; i++) updatedProducts.push(id);
 
-    const newProductCounts = updatedProducts.reduce((acc, pid) => {
-      acc[pid] = (acc[pid] || 0) + 1;
-      return acc;
-    }, {});
+  const newProductCounts = updatedProducts.reduce((acc, pid) => {
+    acc[pid] = (acc[pid] || 0) + 1;
+    return acc;
+  }, {});
 
-    try {
-      const total = await computeCartTotal(newProductCounts);
-      await client.graphql({
-        query: updateCart,
-        variables: {
-          input: {
-            id: cart.id,
-            products: updatedProducts,
-            total: String(total),
-          }
+  try {
+    const total = await computeCartTotal(newProductCounts);
+    await client.graphql({
+      query: updateCart,
+      variables: {
+        input: {
+          id: cart.id,
+          products: updatedProducts,
+          total: String(total),
         }
-      });
-      setRefresh(prev => !prev);
-    } catch (error) {
-      const errorMsg = error.errors?.[0]?.message || JSON.stringify(error);
-      setError(errorMsg);
-      onOpen();
-    } finally {
-      setLod2(false);
-    }
-  };
+      }
+    });
+    setRefresh(prev => !prev);
+  } catch (error) {
+    const errorMsg = error.errors?.[0]?.message || JSON.stringify(error);
+    setError(errorMsg);
+    onOpen();
+  } finally {
+    setLod2(false);
+  }
+};
+
+    const handleIncrement = () => {
+  const newCount = num + 1;
+  handleChangeNum(newCount);
+};
+
+const handleDecrement = () => {
+  if (num > 1) {
+    const newCount = num - 1;
+    handleChangeNum(newCount);
+  }
+};
+
 
   const handleDeleteItem = async () => {
     const updatedProducts = cart.products.filter(pid => pid !== id);
@@ -258,23 +270,41 @@ function CartItem({ id, count, cart, client, setError, onOpen, getProductFromCac
         alt="Loading..."
         style={{width:30 , height:30}}
       />
-    </div>):(<img src={file} className="w-24 h-24 rounded-md object-cover" style={{ marginRight: 12 }} />)
+    </div>):(<img src={file} className="w-24 h-24 rounded-md object-fill" style={{ marginRight: 12 }} />)
           }
             
             <div>
               <p style={{ fontWeight: 'bold', fontSize: 16 }}>R{post.price} | {post.name}</p>
-              <div style={{ display: 'flex', alignItems: 'center' }}>
-                <p style={{ marginRight: 12 }}>Qty</p>
-                <input
-                  type='number'
-                  value={num}
-                  onChange={handleChangeNum}
-                  style={{ width: 80, background: '#f5f5f5', borderRadius: 8 }}
-                />
-              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+  <p style={{ marginRight: 12 }}>Qty</p>
+  
+  <button
+    onClick={handleDecrement}
+    style={{
+      border: 'none',
+      background: 'transparent',
+      fontSize: 18,
+      padding: '4px 12px',
+      cursor: 'pointer'
+    }}
+  >−</button>
+
+  <span style={{ minWidth: 24, textAlign: 'center' }}>{num}</span>
+
+  <button
+    onClick={handleIncrement}
+    style={{
+      border: 'none',
+      background: 'transparent',
+      fontSize: 18,
+      padding: '4px 12px',
+      cursor: 'pointer'
+    }}
+  >+</button>
+</div>
+
               {
                 post.tag === "Clothing" ? (<>
-                <p>Select sizes for your {num} {post.name}s.</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {post.sizes.map((size) => (
                     <label key={size} className="checkbox-wrapper">
