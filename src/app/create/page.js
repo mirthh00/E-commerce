@@ -99,9 +99,9 @@ export default function SellPage() {
               transition={{ duration: 0.4 }}
               className="bg-white shadow-lg rounded-2xl p-6 space-y-4"
             >
-              <h2 className="text-xl font-semibold">Bagit allows you to sell your products without stress</h2>
+              <h2 className="text-xl font-semibold">Bagsit.co.za allows you to sell your products without stress for free</h2>
               <p>
-                Whether you're an established fashion brand, a student entrepreneur, or just starting out, Bagit.co.za gives you a hassle-free platform to get your products in front of the right audience. No need to worry about setting up a website, handling payment systems, or figuring out logistics — we help streamline that for you.
+                Whether you're an established fashion brand, a student entrepreneur, or just starting out, Bagsit.co.za gives you a hassle-free platform to get your products in front of the right audience. No need to worry about setting up a website, handling payment systems, or figuring out logistics — we help streamline that for you.
               </p>
               <p>
                 You focus on creating — we’ll help with the selling. Our marketplace makes it easy for customers to discover your items by occasion, vibe, and color, meaning your products are surfaced to people who are actually looking for your style.
