@@ -247,7 +247,7 @@ window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=
               "usersID": product.usersID,
               "orderid": res.data.createOrder.id,
               "colour": colour,
-              "size": sise[res.data.getProduct.id],
+              "size": sise[product.id],
               "count": 1,
               "shippingfrom":timeslot,
               "estimatedelivery":formattedDate,
@@ -579,11 +579,11 @@ $passphrase = 'ndmabunda04L'; // optional but recommended
                       </Button>
                     </ModalFooter>
                   </>)    ):(    <>
-                    <ModalHeader className="flex flex-col gap-1">Error</ModalHeader>
+                    <ModalHeader style={{color:'black'}} className="flex flex-col gap-1">Error</ModalHeader>
                     <ModalBody>
                       <div>
          
-        <p style={{wordBreak:'break-word',}}>{error}</p>
+        <p style={{wordBreak:'break-word',color:'black'}}>{error}</p>
        
                       </div>
                     </ModalBody>
