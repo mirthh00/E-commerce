@@ -71,6 +71,7 @@ export default function Page() {
       const [lod,setLod] = useState(null)
       const [lod2,setLod2] = useState(null)
       const [lod3,setLod3] = useState(null)
+    const [lod8,setLod8] = useState(null)
       const [cart,setCart] = useState(null)
       const [timeslot,setTimeslot] = useState('')
       const [address,setaddress] = useState('')
@@ -182,6 +183,7 @@ function decryptToken(ciphertext) {
                 const rawToken = `fofa-${id}`;
 const encryptedToken = encryptToken(rawToken);
 localStorage.setItem('pay_token', rawToken);
+localStorage.setItem('sise', JSON.stringify(sise));
 window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=${price}&p=Clothing&t=${encodeURIComponent(encryptedToken)}`;
 
               })
@@ -195,8 +197,11 @@ window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=
 };
 
       const newOrder = async ()=>{ 
+         setLod8(true)
         onOpen()
       setLod3(true)
+         const savedMap = localStorage.getItem('sise');
+         const s = JSON.parse(savedMap)
         const id= (await getCurrentUser()).userId
 
          await client.graphql({
@@ -225,8 +230,8 @@ window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=
               "saleid": null,
               "usersID": id,
               "colour": colour,
-              "size": sise[res.data.getProduct.id],
-              "count": count
+              "size": s[res.data.getProduct.id],
+              "count": 1
             }
               }
           }).then(async (res)=>{
@@ -247,7 +252,7 @@ window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=
               "usersID": product.usersID,
               "orderid": res.data.createOrder.id,
               "colour": colour,
-              "size": sise[product.id],
+              "size": s[product.id],
               "count": 1,
               "shippingfrom":timeslot,
               "estimatedelivery":formattedDate,
@@ -259,7 +264,8 @@ window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=
                     query: deleteCart,
                     variables: { input: { id: mycartid } }
                   }).then(res=>{
-
+localStorage.removeItem('pay_token');
+localStorage.removeItem('sise');
            router.push("/trackorders")
                   });
             
@@ -349,13 +355,13 @@ const tokenFromUrl = decryptToken(pp);
 if (tokenFromUrl && tokenStored && tokenFromUrl === tokenStored) {
     // Token matches
     newOrder();
-    localStorage.removeItem('pay_token');
+    
   }
 }, [pp]);
   return (
     <div style={{backgroundColor:'white',color:'black'}} className='flex min-h-screen flex-col py-2'>
     <UpdatesHeader/>
-    <div className="flex flex-col items-center justify-center">
+    <div style={{display: lod8 ? 'none' : 'flex' }} className="flex-col items-center justify-center">
    
  {
       lod ? (<div className=' my-2' style={{display:'flex',alignItems:'center',justifyContent:'center'}}>
