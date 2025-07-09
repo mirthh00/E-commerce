@@ -77,7 +77,7 @@ export default function Page() {
       const [phone,setPhone] = useState('')
       const [error,setError] = useState(null)
       const [count,setCount] = useState(0)
-      const [sise,setSise] = useState([])
+      const [sise,setSise] = useState({})
       const [colour,setColour] = useState([])
       const [formattedDate, setFormattedDate] = useState('');
       const client = generateClient()
@@ -225,7 +225,7 @@ window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=
               "saleid": null,
               "usersID": id,
               "colour": colour,
-              "size": sise,
+              "size": sise[res.data.getProduct.id],
               "count": count
             }
               }
@@ -247,7 +247,7 @@ window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=
               "usersID": product.usersID,
               "orderid": res.data.createOrder.id,
               "colour": colour,
-              "size": sise,
+              "size": sise[res.data.getProduct.id],
               "count": 1,
               "shippingfrom":timeslot,
               "estimatedelivery":formattedDate,
