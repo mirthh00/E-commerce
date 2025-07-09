@@ -13,15 +13,17 @@ export default function Cart({ cart, setError, onOpen,setSise,sise }) {
   const [lod4, setLod4] = useState(false);
   const [refresh, setRefresh] = useState(false); // trigger re-render
 
-const toggleSizeCheckbox = (size) => {
-  setSise((prevSelected) => {
-    if (prevSelected.includes(size)) {
-      // Remove size if already selected
-      return prevSelected.filter((s) => s !== size);
-    } else {
-      // Add size if not already selected
-      return [...prevSelected, size];
-    }
+const toggleSizeCheckbox = (productId, size) => {
+  setSise((prev) => {
+    const currentSizes = prev[productId] || [];
+    const newSizes = currentSizes.includes(size)
+      ? currentSizes.filter((s) => s !== size)
+      : [...currentSizes, size];
+
+    return {
+      ...prev,
+      [productId]: newSizes,
+    };
   });
 };
   const productCounts = cart.products.reduce((acc, id) => {
@@ -117,7 +119,7 @@ const toggleSizeCheckbox = (size) => {
     computeCartTotal={computeCartTotal}
     setRefresh={setRefresh}
     toggleSizeCheckbox={toggleSizeCheckbox}
-    sise={sise}
+    sise={sise[id]}
   />
       ))}
 {
@@ -311,8 +313,8 @@ const handleDecrement = () => {
                       <input
                         type="checkbox"
                         value={size}
-                        checked={sise.includes(size)}
-                        onChange={() => toggleSizeCheckbox(size)}
+                       checked={sise.includes(size)}
+                       onChange={() => toggleSizeCheckbox(id, size)}
                       />
                       <span className="custom-checkbox" />
                       {size}
