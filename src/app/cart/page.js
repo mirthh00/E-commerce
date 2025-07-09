@@ -183,6 +183,9 @@ function decryptToken(ciphertext) {
                 const rawToken = `fofa-${id}`;
 const encryptedToken = encryptToken(rawToken);
 localStorage.setItem('pay_token', rawToken);
+localStorage.setItem('timeslot', timeslot);
+localStorage.setItem('address', address);
+localStorage.setItem('phone', phone);
 localStorage.setItem('sise', JSON.stringify(sise));
 window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=${price}&p=Clothing&t=${encodeURIComponent(encryptedToken)}`;
 
@@ -201,6 +204,9 @@ window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=
         onOpen()
       setLod3(true)
          const savedMap = localStorage.getItem('sise');
+         const ts = localStorage.getItem('timeslot');
+         const ad = localStorage.getItem('address');
+         const pn = localStorage.getItem('phone');
          const s = JSON.parse(savedMap)
         const id= (await getCurrentUser()).userId
 
@@ -246,15 +252,15 @@ window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=
               "shipping": null,
               "delivery": product.delivery,
               "delivered": null,
-              "collection": address,
+              "collection": ad,
               "collected": product.images[0],
-              "pin": phone,
+              "pin": pn,
               "usersID": product.usersID,
               "orderid": res.data.createOrder.id,
               "colour": colour,
               "size": s[product.id],
               "count": 1,
-              "shippingfrom":timeslot,
+              "shippingfrom":ts,
               "estimatedelivery":formattedDate,
               "estimatecollection":null
             }
@@ -266,6 +272,9 @@ window.location.href = `https://pay.bagsit.co.za/pay.php?n=${name}&e=${email}&c=
                   }).then(res=>{
 localStorage.removeItem('pay_token');
 localStorage.removeItem('sise');
+               localStorage.removeItem('address');
+               localStorage.removeItem('timeslot');
+               localStorage.removeItem('phone');
            router.push("/trackorders")
                   });
             
