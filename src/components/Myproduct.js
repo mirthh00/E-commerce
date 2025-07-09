@@ -126,7 +126,7 @@ export default function Myproduct({post,me}) {
       />
     </div>):(<img
                           src={file}
-                          className="w-[100px] h-[125px] object-fill rounded-lg shadow-sm mr-2"
+                          className="w-[100px] h-[130px] object-fill rounded-lg shadow-sm mr-2"
                           alt="Product"
                         />)
                       }
@@ -137,7 +137,7 @@ export default function Myproduct({post,me}) {
                           </p>
                           {
                             randomNumber === null ? (null):(   <p className="text-sm font-medium ml-1 opacity-80 mt-2 mb-2">
-                            {randomNumber} people are viewing this now.
+                            {randomNumber} people are viewing this.
                           </p>)
                           }
                        {
