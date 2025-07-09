@@ -119,7 +119,7 @@ const toggleSizeCheckbox = (productId, size) => {
     computeCartTotal={computeCartTotal}
     setRefresh={setRefresh}
     toggleSizeCheckbox={toggleSizeCheckbox}
-    sise={sise[id]}
+    sise={sise[id]||[]}
   />
       ))}
 {
