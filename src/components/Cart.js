@@ -277,6 +277,11 @@ const handleDecrement = () => {
             
             <div>
               <p style={{ fontWeight: 'bold', fontSize: 16 }}>R{post.price} | {post.name}</p>
+            <div className='my-2'>
+                <button className='hover:opacity-40' onClick={handleDeleteItem}>
+                  <p className='' style={{ fontWeight: 'bold', opacity: 0.5 }}>Delete item</p>
+                </button>
+              </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
   <p style={{ marginRight: 12 }}>Qty</p>
   
@@ -418,11 +423,7 @@ const handleDecrement = () => {
               </>)
               }
               
-              <div>
-                <button className='hover:opacity-40' onClick={handleDeleteItem}>
-                  <p className='' style={{ fontWeight: 'bold', opacity: 0.5 }}>Delete item</p>
-                </button>
-              </div>
+            
             </div>
           </div>
         </div>
