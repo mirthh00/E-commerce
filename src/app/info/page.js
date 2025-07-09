@@ -13,7 +13,7 @@ export default function HowItWorks() {
         <div>
             <h2 className="text-xl font-semibold mb-2">Firstly why the name and no apps?</h2>
             <p className="text-xl mb-2">
-              The name Bagsit comes from the saying that "Those who want it most, Bags it.", it serves as a reminder to bag the things we want the most in life in this case it can 
+              The name Bagsit comes from the saying that "He who wants it most, Bags it.", it serves as a reminder to bag the things we want the most in life in this case it can 
               be clothing styles or lifestyle items.
             </p>
             <p className="text-xl mb-2">
