@@ -244,7 +244,6 @@ const addPiece = () => {
   setPieces(updated);
 };
 const handlePost = async () => {
-  alert("yesssssssssss")
   next()
   setMessages([]);
   setUploading(true);
@@ -257,14 +256,14 @@ const handlePost = async () => {
   for (let i = 0; i < file.length; i++) {
     const fileName = res[Math.floor(Math.random() * res.length)];
     const localFileURL = file[i];
-    const storagePath = `public/${fileName}.png`;
+    const storagePath = `public/${fileName}.webp`;
 
     try {
       const result = await uploadData({
         path: storagePath,
         data: localFileURL,
         options: {
-            contentType: 'image/png', // or 'image/png'
+            contentType: 'image/webp', // or 'image/png'
           onProgress: ({ transferredBytes, totalBytes }) => {
             if (totalBytes) {
               const percent = Math.round((transferredBytes / totalBytes) * 100);
@@ -321,14 +320,14 @@ const handlePost = async () => {
       const uploadedPathss = [];
        const fileName = res[Math.floor(Math.random() * res.length)];
     const localFileURL = pieces[i].image;
-    const storagePath = `public/${fileName}.png`;
+    const storagePath = `public/${fileName}.webp`;
 
     try {
       const result = await uploadData({
         path: storagePath,
         data: localFileURL,
         options: {
-          contentType: 'image/png', // or 'image/png'
+          contentType: 'image/webp', // or 'image/png'
           onProgress: ({ transferredBytes, totalBytes }) => {
             if (totalBytes) {
               const percent = Math.round((transferredBytes / totalBytes) * 100);
