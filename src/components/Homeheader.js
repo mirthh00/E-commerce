@@ -12,7 +12,7 @@ export default function Homeheader({user}) {
     setShowLod(true)
     try {
       await signOut().then(res=>{
-      router.push('/')
+      window.location.reload();
       setShowLod(false)
       });
     } catch (error) {
@@ -130,11 +130,11 @@ export default function Homeheader({user}) {
              <ModalContent>
                {(onClose) => (
                  <>
-                   <ModalHeader className="flex flex-col gap-1">Error</ModalHeader>
+                   <ModalHeader className="flex flex-col gap-1 text-black">Error</ModalHeader>
                    <ModalBody>
                      <div>
         
-       <p style={{wordBreak:'break-word',}}>{error}</p>
+       <p className="text-black" style={{wordBreak:'break-word',}}>{error}</p>
       
                      </div>
                    </ModalBody>
