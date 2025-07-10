@@ -17,7 +17,8 @@ export default function Page() {
   const router = useRouter()
   const [report,setReport] = useState('') 
   const [email,setEmail] = useState('') 
- 
+ const [success, setSuccess] = useState(false)
+
   const [showLod,setShowLod] = useState(false) 
 const [error,setError] = useState(false)
 
@@ -37,6 +38,7 @@ const [error,setError] = useState(false)
    const newReport = async ()=>{ 
 
     setShowLod(true)
+   
     try {
       await client.graphql({
         query: createReport,
@@ -49,6 +51,9 @@ const [error,setError] = useState(false)
       }
         }
     }).then(res=>{
+         setSuccess(true);  // Show success modal
+    setReport('');
+    setEmail('');
     setShowLod(false)
     });
     } catch (error) {
@@ -101,6 +106,11 @@ const [error,setError] = useState(false)
            </ModalContent>
          </Modal>
        </>
+               {success && (
+  <div className="p-4 my-2 text-green-700 bg-green-100 rounded-md text-center font-semibold">
+    Report submitted successfully! Our team is busy solving it, we'll email you a response within 24 hours. Thank you.
+  </div>
+)}
     <p style={{}}>Hey there, no need to be frustrated report any issues you have, our developers will fix it in no time.</p>
     <b></b>
     <input onChange={handleChangeEmail} value={email} className=' ' type='email' placeholder='Enter email' style={{width:'100%',borderRadius:8,backgroundColor:'#f5f5f5',padding:8}} />
