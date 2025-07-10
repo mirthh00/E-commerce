@@ -36,7 +36,7 @@ export default function Page() {
   const client = generateClient()
   const {isOpen, onOpen, onOpenChange} = useDisclosure();
   const router = useRouter()
-  const fileTypes = ['PNG'];
+  const fileTypes = ['WEBP'];
   const [progressMap, setProgressMap] = useState({});
   const [uploading, setUploading] = useState(false);
     const [file, setFile] = useState([]);
