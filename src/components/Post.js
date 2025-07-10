@@ -53,11 +53,11 @@ export default function Post({cart,setCount,setColour,setSise,sise}) {
              <ModalContent>
                {(onClose) => (
                  <>
-                   <ModalHeader className="flex flex-col gap-1">Error</ModalHeader>
+                   <ModalHeader style={{color:'black'}} className="flex flex-col gap-1">Error</ModalHeader>
                    <ModalBody>
                      <div>
         
-       <p style={{wordBreak:'break-word',}}>{error}</p>
+       <p style={{wordBreak:'break-word',color:'black'}}>{error}</p>
       
                      </div>
                    </ModalBody>
