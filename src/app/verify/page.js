@@ -19,10 +19,12 @@ export default function Page() {
    const [error,setError] = useState(false)
    const router = useRouter()
     const [showLod,setShowLod] = useState(false) 
+ const [countdown, setCountdown] = useState(60); // 0 means active
+
   const handleResendCode = async ()=>{
     try {
       await resendSignUpCode({username:username}).then(res=>{
-        //alert(res)
+        setCountdown(60);
       })
     } catch (error) {
         const errorMsg = error.errors?.[0]?.message || JSON.stringify(error);
@@ -56,6 +58,15 @@ export default function Page() {
       
     }
   }
+ React.useEffect(() => {
+  let timer;
+  if (countdown > 0) {
+    timer = setTimeout(() => {
+      setCountdown(prev => prev - 1);
+    }, 1000);
+  }
+  return () => clearTimeout(timer);
+}, [countdown]);
   return (
     <div style={{backgroundColor:'white',color:'black'}}  className='items-center justify-around flex'>
     {
@@ -110,7 +121,7 @@ export default function Page() {
 <div className=' my-6'  style={{display:'flex',alignItems:'center',justifyContent:'center'}}>
 
 
-<button className=' hover:opacity-50' onClick={()=>handleResendCode()}><p style={{color:'#0096FF',fontWeight:'bolder',opacity:0.8}}>Resend</p></button>
+<button disabled={countdown > 0} className={`hover:opacity-50 ${countdown > 0 ? 'opacity-50 cursor-not-allowed' : ''}`} onClick={countdown > 0 ?()=>handleResendCode():null}><p style={{color:'#0096FF',fontWeight:'bolder',opacity:0.8}}>{countdown > 0 ? `Resend in ${countdown}s` : 'Resend'}</p></button>
 </div>
  <div className=' my-6'  style={{display:'flex',alignItems:'center',justifyContent:'center'}}>
     <button><p style={{}}>Having trouble verifying?</p></button>
