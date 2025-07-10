@@ -159,7 +159,7 @@ function CartItem({ id, count, cart, client, setError, onOpen, getProductFromCac
       const product = await getProductFromCache(id);
       setPost(product);
         await getUrl({
-                  path: "public/"+product.images[0]+".png",
+                  path: "public/"+product.images[0]+".webp",
                   options: {
                     validateObjectExistence: true,  // Check if object exists before creating a URL
                     expiresIn:3600,// validity of the URL, in seconds. defaults to 900 (15 minutes) and maxes at 3600 (1 hour)
