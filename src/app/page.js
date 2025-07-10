@@ -11,7 +11,9 @@ import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDis
 import { motion, AnimatePresence } from 'framer-motion'
 import SearchHeader from "@/components/SearchHeader";
 import config from '../amplifyconfiguration'; 
-import { Amplify, Hub } from 'aws-amplify';
+import { Amplify} from 'aws-amplify';
+import { Hub } from 'aws-amplify/utils';
+
 Amplify.configure(config);
 
 const slogans = [
