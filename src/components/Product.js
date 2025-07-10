@@ -243,7 +243,7 @@ useEffect(()=>{
                                </Button>
                              </ModalFooter>
                            </>):(error===null?(null):( <>
-                                              <ModalHeader className="flex flex-col gap-1">Error</ModalHeader>
+                                              <ModalHeader style={{color:'black'}} className="flex flex-col gap-1">Error</ModalHeader>
                                               <ModalBody>
                                                 <div>
                                    
