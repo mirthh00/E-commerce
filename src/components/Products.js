@@ -78,7 +78,7 @@ export default function Products({me,tag,searchTags = []}) {
              <ModalContent>
                {(onClose) => (
                  <>
-                   <ModalHeader className="flex flex-col gap-1">Error</ModalHeader>
+                   <ModalHeader style={{color:'black'}} className="flex flex-col gap-1">Error</ModalHeader>
                    <ModalBody>
                      <div>
         
