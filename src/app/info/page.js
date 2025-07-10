@@ -25,7 +25,7 @@ We’ll only launch apps when they’re truly worth your time and storage, we're
           </div>
             <div>
             <h2 className="text-xl font-semibold mb-2">Why few items?</h2>
-            <p className="text-xl mb-2">
+            <p className="mb-2">
               To keep the platform simple and curated, we release new 5 looks daily for both Men and Women. We replace sold out looks fast so check in daily so you do not miss out because our items are limited and will never be made available again once sold out.
             </p>
           
