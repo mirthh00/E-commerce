@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure,} from "@nextui-org/react"
 import { motion, AnimatePresence } from 'framer-motion'
 import SearchHeader from "@/components/SearchHeader";
-
+import { Hub } from 'aws-amplify';
 const slogans = [
   "Find Your Next Outfit",
   "New Daily Looks",
@@ -108,6 +108,17 @@ const handleSearch = (query) => {
 
     return () => clearInterval(interval)
   }, [])
+  useEffect(() => {
+  const unsubscribe = Hub.listen('auth', ({ payload }) => {
+    if (payload.event === 'signOut') {
+      window.location.reload();
+    }
+  });
+
+  return () => {
+    unsubscribe(); // Cleanup on unmount
+  };
+}, []);
   return (
     <main style={{backgroundColor:'white',color:'black'}} className="flex min-h-screen flex-col py-2 ">
    <Homeheader user={user}/>
@@ -212,11 +223,11 @@ const handleSearch = (query) => {
             <ModalContent>
               {(onClose) => (
                 <>
-                  <ModalHeader className="flex flex-col gap-1">Error</ModalHeader>
+                  <ModalHeader style={{color:'black'}} className="flex flex-col gap-1">Error</ModalHeader>
                   <ModalBody>
                     <div>
        
-      <p style={{wordBreak:'break-word',}}>{error}</p>
+      <p style={{wordBreak:'break-word',color:'black'}}>{error}</p>
      
                     </div>
                   </ModalBody>
