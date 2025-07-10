@@ -10,6 +10,9 @@ import { useEffect, useState } from "react";
 import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure,} from "@nextui-org/react"
 import { motion, AnimatePresence } from 'framer-motion'
 import SearchHeader from "@/components/SearchHeader";
+import config from '../amplifyconfiguration'; 
+import { Amplify, Hub } from 'aws-amplify';
+Amplify.configure(config);
 
 const slogans = [
   "Find Your Next Outfit",
@@ -108,7 +111,17 @@ const handleSearch = (query) => {
 
     return () => clearInterval(interval)
   }, [])
-  
+  useEffect(() => {
+  const unsubscribe = Hub.listen('auth', ({ payload }) => {
+    if (payload.event === 'signOut') {
+      window.location.reload();
+    }
+  });
+
+  return () => {
+    unsubscribe(); // Cleanup on unmount
+  };
+}, []);
   return (
     <main style={{backgroundColor:'white',color:'black'}} className="flex min-h-screen flex-col py-2 ">
    <Homeheader user={user}/>
