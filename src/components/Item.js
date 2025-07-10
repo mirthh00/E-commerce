@@ -34,7 +34,7 @@ const oneProduct = async ()=>{
   
   setProduct(res.data.getProduct)
   await getUrl({
-            path: "public/"+res.data.getProduct.images[0]+".png",
+            path: "public/"+res.data.getProduct.images[0]+".webp",
             options: {
               validateObjectExistence: true,  // Check if object exists before creating a URL
               expiresIn:3600,// validity of the URL, in seconds. defaults to 900 (15 minutes) and maxes at 3600 (1 hour)
