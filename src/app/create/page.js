@@ -42,6 +42,7 @@ export default function SellPage() {
       ; // Set the value of email
      };
 
+
   const newSeller = async()=> { 
     setLod(true)
     try {
@@ -81,7 +82,7 @@ export default function SellPage() {
       <PostHeader/>
 
       <div className="max-w-3xl mx-auto px-4 py-10">
-        <h1 className="text-3xl font-bold text-center mb-8">Become a Seller on Bagit.co.za</h1>
+        <h1 className="text-3xl font-bold text-center mb-8">Become a Seller on Bagsit.co.za</h1>
 
         <div className="mb-4 h-3 bg-gray-200 rounded-full overflow-hidden">
           <div
@@ -141,10 +142,10 @@ export default function SellPage() {
                       {(onClose) => (
                         
                           error===null ? (   <>
-                          <ModalHeader className="flex flex-col gap-1">Success</ModalHeader>
+                          <ModalHeader className="flex flex-col gap-1 text-black">Success</ModalHeader>
                           <ModalBody>
                             <div style={{ padding: 32 }}>
-      <p>Thank you for applying! Your application is being processed.</p>
+      <p className="text-black">Thank you for applying! Your application is being processed.</p>
       <button className="mt-4 w-full px-4 py-2 bg-black text-white rounded-lg shadow-md hover:opacity-80 transition duration-300" onClick={() => router.back()}>Go Back</button>
     </div>
                           </ModalBody>
@@ -154,11 +155,11 @@ export default function SellPage() {
                             </Button>
                           </ModalFooter>
                         </>):(   <>
-                          <ModalHeader className="flex flex-col gap-1">Error</ModalHeader>
+                          <ModalHeader  className="flex flex-col gap-1 text-black">Error</ModalHeader>
                           <ModalBody>
                             <div>
                
-              <p style={{wordBreak:'break-word',}}>{error}</p>
+              <p className="text-black" style={{wordBreak:'break-word'}}>{error}</p>
              
                             </div>
                           </ModalBody>
