@@ -170,7 +170,21 @@ function decryptToken(ciphertext) {
       }
       const [pin, setPin] = useState(generateStrongPin());
       const startPayfastCheckout = async (price) => {
-  setLod2(true);
+          setLod2(true);
+          if (!address || !phone || !timeslot) {
+    setError('Please provide address, phone number, and select a delivery timeslot.');
+    onOpen();
+              setLod2(false);
+    return;
+  }
+
+  if (!sise || Object.keys(sise).length === 0) {
+    setError('Please select sizes for all products in your cart.');
+    onOpen();
+      setLod2(false);
+    return;
+  }
+ 
   try {
      const id= (await getCurrentUser()).userId
             await client.graphql({
