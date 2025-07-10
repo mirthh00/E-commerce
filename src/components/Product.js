@@ -128,7 +128,7 @@ export default function Product({post,me}) {
 
   const getUrlResult = async ()=>{
        await getUrl({
-          path: "public/"+post.images[0]+".png",
+          path: "public/"+post.images[0]+".webp",
           options: {
             validateObjectExistence: true,  // Check if object exists before creating a URL
             expiresIn:3600,// validity of the URL, in seconds. defaults to 900 (15 minutes) and maxes at 3600 (1 hour)
