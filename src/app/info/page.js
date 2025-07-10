@@ -12,11 +12,11 @@ export default function HowItWorks() {
         <section className="space-y-10 text-[16px] leading-relaxed">
         <div>
             <h2 className="text-xl font-semibold mb-2">Firstly why the name and no apps?</h2>
-            <p className="text-xl mb-2">
+            <p className="mb-2">
               The name Bagsit comes from the saying that "He who wants it most, Bags it.", it serves as a reminder to bag the things we want the most in life in this case it can 
               be clothing styles or lifestyle items.
             </p>
-            <p className="text-xl mb-2">
+            <p className="mb-2">
               Bagsit is built to work beautifully on any device — no download needed.
 Shop, save, and check out instantly from your browser.
 We’ll only launch apps when they’re truly worth your time and storage, we're developing apps that will not eat your storage and will be lightweight so hang tight.
@@ -35,7 +35,7 @@ We’ll only launch apps when they’re truly worth your time and storage, we're
           <div>
             <h2 className="text-xl font-semibold mb-2">🛍️ 1. Discover Unique Styles</h2>
             <p>
-              Bagit.co.za is your fashion destination for looks that match your vibe, occasion, or color mood. You can browse our collections using:
+              Bagsit.co.za is your fashion destination for looks that match your vibe, occasion, or color mood. You can browse our collections using:
             </p>
             <ul className="list-disc pl-6 mt-2">
               <li>Search bar (e.g. “red dress for date night”)</li>
@@ -99,7 +99,7 @@ We’ll only launch apps when they’re truly worth your time and storage, we're
               Just log into your account and go to <strong>My Orders → Request Return</strong>.
             </p>
             <p className="mt-2">
-              Full Return Policy: <a href="/returns" className="text-blue-600 underline">Read here</a>
+              Full Return Policy: <a href="/returnpolicy" className="text-blue-600 underline">Read here</a>
             </p>
           </div>
 
