@@ -137,7 +137,7 @@ export default function Product({post,me}) {
           },
         }).then(res=>{ 
           
-              setFile(res.url.toString())    
+              setFile(res.url)    
         });
       }
 
