@@ -5,6 +5,7 @@ import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
 import config from '../amplifyconfiguration'; 
 import { Amplify } from 'aws-amplify';
+import Image from 'next/image';
 Amplify.configure(config);
 
 export default function BottomTabs({user}) {
@@ -26,7 +27,14 @@ if (user===null) {
     {/* How Bagit Works */}
     <li className="flex items-center hover:opacity-50">
       <a href="/info">
-        <img src="/images/repblack.png" className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" alt="Info" />
+     <Image
+    src="/images/repblack.png"
+    alt="Info"
+    width={32} // ≈ w-8
+    height={32} // ≈ h-8
+  priority={true}
+    className="sm:w-7 sm:h-7 lg:w-8 lg:h-8"
+  />
       </a>
       <a href="/info">
         <p className="font-bold mx-1 hidden lg:block">Information</p>
@@ -37,7 +45,14 @@ if (user===null) {
     {/* Track Orders */}
     <li className="flex items-center hover:opacity-50">
       <a href="/trackorders">
-        <img src="/images/clockblack.png" className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" alt="Track" />
+        <Image
+    src="/images/clockblack.png"
+    alt="Info"
+    width={32} // ≈ w-8
+    height={32} // ≈ h-8
+  priority={true}
+    className="sm:w-7 sm:h-7 lg:w-8 lg:h-8"
+  />
       </a>
       <a href="/trackorders">
         <p className="font-bold mx-1 hidden lg:block">Track Orders</p>
@@ -48,7 +63,14 @@ if (user===null) {
     {/* Sell Products */}
     <li className="flex items-center hover:opacity-50">
       <a href="/create">
-        <img src="/images/moneyblack.png" className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" alt="Sell" />
+        <Image
+    src="/images/moneyblack.png"
+    alt="Info"
+    width={32} // ≈ w-8
+    height={32} // ≈ h-8
+  priority={true}
+    className="sm:w-7 sm:h-7 lg:w-8 lg:h-8"
+  />
       </a>
       <a href="/create">
         <p className="font-bold mx-1 hidden lg:block">Sell Products</p>
@@ -59,7 +81,15 @@ if (user===null) {
     {/* Cart */}
     <li className="flex items-center hover:opacity-50">
       <a href="/cart">
-        <img src="/images/cartblack.png" className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" alt="Cart" />
+      <Image
+    src="/images/cartblack.png"
+    alt="Info"
+    width={32} // ≈ w-8
+    height={32} // ≈ h-8
+  priority={true}
+    className="sm:w-7 sm:h-7 lg:w-8 lg:h-8"
+  />
+       
       </a>
       <a href="/cart">
         <p className="font-bold mx-1 hidden lg:block">MyCart</p>
@@ -72,7 +102,14 @@ if (user===null) {
     {/* Discover Sellers */}
     <li className="flex items-center hover:opacity-50">
       <a href="/info">
-        <img src="/images/repblack.png" className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" alt="Info" />
+        <Image
+    src="/images/repblack.png"
+    alt="Info"
+    width={32} // ≈ w-8
+    height={32} // ≈ h-8
+  priority={true}
+    className="sm:w-7 sm:h-7 lg:w-8 lg:h-8"
+  />
       </a>
       <a href="/info">
         <p className="font-bold mx-1 hidden lg:block">Information</p>
@@ -82,21 +119,43 @@ if (user===null) {
 
     {/* Track Orders */}
     <li className="flex items-center hover:opacity-50 cursor-pointer" onClick={onOpen}>
-      <img src="/images/clockblack.png" className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" alt="Track" />
+       <Image
+    src="/images/clockblack.png"
+    alt="Info"
+    width={32} // ≈ w-8
+    height={32} // ≈ h-8
+  priority={true}
+    className="sm:w-7 sm:h-7 lg:w-8 lg:h-8"
+  />
       <p className="font-bold mx-1 hidden lg:block">Track Orders</p>
       <p className="font-bold mx-1 text-sm lg:hidden">Track</p>
     </li>
 
     {/* Sell Products */}
     <li className="flex items-center hover:opacity-50 cursor-pointer" onClick={onOpen}>
-      <img src="/images/moneyblack.png" className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" alt="Sell" />
+      <Image
+    src="/images/moneyblack.png"
+    alt="Info"
+    width={32} // ≈ w-8
+    height={32} // ≈ h-8
+  priority={true}
+    className="sm:w-7 sm:h-7 lg:w-8 lg:h-8"
+  />
       <p className="font-bold mx-1 hidden lg:block">Sell Products</p>
       <p className="font-bold mx-1 text-sm lg:hidden">Sell</p>
     </li>
 
     {/* MyCart */}
     <li className="flex items-center hover:opacity-50 cursor-pointer" onClick={onOpen}>
-      <img src="/images/cartblack.png" className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" alt="Cart" />
+       <Image
+    src="/images/cartblack.png"
+    alt="Info"
+    width={32} // ≈ w-8
+    height={32} // ≈ h-8
+  priority={true}
+    className="sm:w-7 sm:h-7 lg:w-8 lg:h-8"
+  />
+    
       <p className="font-bold mx-1 hidden lg:block">MyCart</p>
       <p className="font-bold mx-1 text-sm lg:hidden">MyCart</p>
     </li>
