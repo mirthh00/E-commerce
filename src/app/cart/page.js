@@ -171,6 +171,13 @@ function decryptToken(ciphertext) {
       const [pin, setPin] = useState(generateStrongPin());
       const startPayfastCheckout = async (price) => {
           setLod2(true);
+          const cleanedPhone = phone.replace(/\s+/g, '');
+          if (cleanedPhone.length !== 10 || !/^\d{10}$/.test(cleanedPhone)) {
+    setError('Phone number must be exactly 10 digits.');
+    onOpen();
+   setLod2(false);
+    return;
+  }
           if (!address || !phone || !timeslot) {
     setError('Please provide address, phone number, and select a delivery timeslot.');
     onOpen();
