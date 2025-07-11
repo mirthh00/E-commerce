@@ -133,7 +133,7 @@ export default function Product({post,me}) {
           options: {
             validateObjectExistence: true,  // Check if object exists before creating a URL
             expiresIn:3600,// validity of the URL, in seconds. defaults to 900 (15 minutes) and maxes at 3600 (1 hour)
-            useAccelerateEndpoint: true // Whether to use accelerate endpoint
+            useAccelerateEndpoint: false // Whether to use accelerate endpoint
           },
         }).then(res=>{ 
           
