@@ -172,7 +172,7 @@ useEffect(()=>{
     src={file}
     alt="Main look"
     fill
-    placeholder="blur"
+    placeholder="empty"
     priority={false} // set to true if above-the-fold
     className="object-fill rounded-none shadow-none sm:rounded-xl sm:shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
   />
