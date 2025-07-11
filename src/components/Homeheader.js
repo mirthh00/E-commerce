@@ -3,6 +3,7 @@ import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure}
 import { Button, Dropdown, DropdownItem, DropdownMenu, DropdownTrigger } from '@nextui-org/react'
 import { useRouter } from 'next/navigation';
 import { signOut } from 'aws-amplify/auth';
+import Image from 'next/image';
 export default function Homeheader({user}) {
     const {isOpen, onOpen, onOpenChange} = useDisclosure();
       const [error,setError] = useState(false) 
@@ -30,7 +31,15 @@ export default function Homeheader({user}) {
     <>
     <div className="flex items-center justify-between px-2">
     <div>
-        <img src='/images/logoblack.png'  className="w-24 h-12 object-fill lg: w-32 lg: h-16"/>
+        <div className="relative w-24 h-12 lg:w-32 lg:h-16">
+  <Image
+    src="/images/logoblack.png"
+    alt="Logo"
+    fill
+    className="object-fill"
+    priority
+  />
+</div>
     </div>
 
    {
