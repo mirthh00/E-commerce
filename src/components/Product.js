@@ -63,8 +63,9 @@ export default function Product({post,me}) {
               setShowLod(false)
           })
       } catch (error) {
-        alert(JSON.stringify(error, null, 2))
-          setError(JSON.stringify(error, null, 2)||error.message)
+      
+         const errorMsg = error.errors?.[0]?.message || JSON.stringify(error);
+      setError(errorMsg)
           onOpen()
           setShowLod(false)
       }
@@ -81,7 +82,7 @@ export default function Product({post,me}) {
      setLod2(false)
    })
     } catch (error) {
-      alert(JSON.stringify(error, null, 2))
+     
       const errorMsg = error.errors?.[0]?.message || JSON.stringify(error);
       setError(errorMsg)
       onOpen()
@@ -169,6 +170,7 @@ useEffect(()=>{
     </div>):(<img
   src={file}
   alt="Main look"
+  loading="lazy"
   className="w-full h-[300px] object-cover rounded-none shadow-none sm:w-[250px] sm:h-[330px] sm:rounded-xl sm:shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
 />)
     }
