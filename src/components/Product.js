@@ -8,7 +8,6 @@ import { Amplify } from 'aws-amplify';
 import { updateUsers } from '@/graphql/mutations';
 import Myproduct from './Myproduct';
 import { getUrl } from 'aws-amplify/storage';
-import Image from 'next/image';
 Amplify.configure(config);
 export default function Product({post,me}) {
   const {isOpen, onOpen, onOpenChange} = useDisclosure();
@@ -137,7 +136,7 @@ export default function Product({post,me}) {
           },
         }).then(res=>{ 
           
-              setFile(res.url)    
+              setFile(res.url.toString())    
         });
       }
 
@@ -167,16 +166,11 @@ useEffect(()=>{
         alt="Loading..."
         style={{width:30 , height:30}}
       />
-    </div>):(<div className="relative w-full h-[300px] sm:w-[250px] sm:h-[330px]">
-  <Image
-    src={file}
-    alt="Main look"
-    fill
-    placeholder="empty"
-    priority={false} // set to true if above-the-fold
-    className="object-fill rounded-none shadow-none sm:rounded-xl sm:shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
-  />
-</div>)
+    </div>):(<img
+  src={file}
+  alt="Main look"
+  className="w-full h-[300px] object-cover rounded-none shadow-none sm:w-[250px] sm:h-[330px] sm:rounded-xl sm:shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
+/>)
     }
     
 
