@@ -1,14 +1,18 @@
 'use client'
 import { Select, SelectItem } from '@nextui-org/select'
-import { listSales } from '@/graphql/queries'
+import { getProduct, listSales } from '@/graphql/queries'
 import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, useDisclosure} from '@nextui-org/react';
 import { generateClient } from 'aws-amplify/api'
 import React, { useEffect, useState } from 'react'
+import { getUrl } from 'aws-amplify/storage';
 
 export default function Event({order}) {
   const {isOpen, onOpen, onOpenChange} = useDisclosure();
       const [lod,setLod] = useState(null)
+      const [lod2,setLod2] = useState(null)
       const [sale,setSale] = useState(null)
+      const [product,setProduct] = useState(null)
+      const [file,setFile] = useState(null)
       const [error,setError] = useState(null)
        const [visible,setVisible] = useState(null)
     const [reason, setReason] = useState('');
@@ -27,6 +31,36 @@ export default function Event({order}) {
      
       ; // Set the value of email
      };
+     // Get a specific item
+const oneProduct = async ()=>{ 
+  setLod2(true)
+  try {
+    
+      await client.graphql({
+    query: getProduct,
+    variables: { id: order.product }
+}).then(async(res)=>{
+  setProduct(res.data.getProduct)
+   await getUrl({
+                        path: "public/"+res.data.getProduct.images[0]+".webp",
+                        options: {
+                          validateObjectExistence: true,  // Check if object exists before creating a URL
+                          expiresIn:3600,// validity of the URL, in seconds. defaults to 900 (15 minutes) and maxes at 3600 (1 hour)
+                          useAccelerateEndpoint: false // Whether to use accelerate endpoint
+                        },
+                      }).then(res=>{ 
+                            setFile(res.url.toString())    
+                              setLod2(false)
+                      });
+
+});
+  } catch (error) {
+      const errorMsg = error.errors?.[0]?.message || JSON.stringify(error);
+          setError(errorMsg)
+              onOpen()
+              setLod2(false)
+  }
+}
   const getSales = async ()=>{
           setLod(true)
           try {
@@ -52,6 +86,9 @@ export default function Event({order}) {
         useEffect(()=>{
             getSales()
         },[])
+        useEffect(()=>{
+            oneProduct()
+        },[])
   return (
     <div>
     {
@@ -62,14 +99,25 @@ export default function Event({order}) {
         </div>):(
                <div style={{marginTop:12,marginBottom:12,marginLeft:12,marginRight:12,backgroundColor:'#f5f5f5',borderRadius:8,width:400}}>
     <div style={{marginTop:20,marginBottom:12,marginLeft:12,marginRight:12}}>
-    
-    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginTop:12,}}>
+
+    {
+      file === null  ? (<div className="my-4 flex items-center justify-center">
+      <img
+        src="/images/loader.gif"
+       
+        className='object-contain' 
+        alt="Loading..."
+        style={{width:30 , height:30}}
+      />
+    </div>):( <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginTop:12,}}>
     
       <div style={{width:60,display:'flex'}}>
-      <img src={'/images/4.jpg'} style={{width:50,height:50,borderRadius:8}}/>
-      <img style={{marginRight:20,position:'absolute',background:'white',borderRadius:50}} src='/images/donegreen.png' className=' sm: w-4 sm: h-4 lg:w-6 lg:h-6 '/>
+      <img src={file} style={{width:50,height:50,borderRadius:8}}/>
       </div>
-    </div>
+    </div>)
+    }
+    
+   
     <div style={{marginTop:12}}>
 <div style={{display:'flex',alignItems:'center'}}>
 <p className='' style={{fontSize:14,}}> Give the pin below to the seller to close the sale</p>
@@ -141,11 +189,11 @@ export default function Event({order}) {
                                         <ModalContent>
                                           {(onClose) => (
                                             <>
-                                              <ModalHeader className="flex flex-col gap-1">Error</ModalHeader>
+                                              <ModalHeader className="flex flex-col gap-1 text-black">Error</ModalHeader>
                                               <ModalBody>
                                                 <div>
                                    
-                                  <p style={{wordBreak:'break-word',}}>{error}</p>
+                                  <p className='text-black' style={{wordBreak:'break-word',}}>{error}</p>
                                  
                                                 </div>
                                               </ModalBody>
