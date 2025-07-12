@@ -1,7 +1,7 @@
 // pages/sell.js
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import PostHeader from "@/components/PostHeader";
 import {Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure,Button} from "@nextui-org/react"
@@ -11,18 +11,43 @@ import { generateClient } from 'aws-amplify/api'
 import { useRouter } from "next/navigation";
 import { createSeller } from "@/graphql/mutations";
 import { getCurrentUser } from "aws-amplify/auth";
+import { listSellers } from "@/graphql/queries";
 Amplify.configure(config);
 export default function SellPage() {
   const [step, setStep] = useState(1);
   const {isOpen, onOpen, onOpenChange} = useDisclosure();
     const [brand,setBrand] = useState('')
+      const [user,setUser] = useState(null)
         const [lod,setLod] = useState(null)
+          const [lod2,setLod2] = useState(false)
         const [products,setProducts] = useState('')
         const [reason,setReason] = useState('')
         const [done,setDone] = useState(null)
         const [error,setError] = useState(null)
         const client = generateClient()
               const router = useRouter()
+              // Get a specific item
+const oneSeller  = async ()=>{ 
+  setLod2(true)
+const id= (await getCurrentUser()).userId
+  try {
+    await client.graphql({
+    query: listSellers,
+    variables: {  filter: {
+      usersID: { eq: id }
+    } }
+}).then(res=>{
+  setUser(res.data.listSellers.items[0])
+  setLod2(false)
+})
+  } catch (error) {
+     setLod2(false);
+    const errorMsg = error.errors?.[0]?.message || JSON.stringify(error);
+    setError(errorMsg);
+    onOpen();
+  }
+  ;}
+
  const handleChangeBrand = (event) => {
  
       setBrand(event.target.value)
@@ -41,7 +66,6 @@ export default function SellPage() {
      
       ; // Set the value of email
      };
-
 
   const newSeller = async()=> { 
     setLod(true)
@@ -76,13 +100,38 @@ export default function SellPage() {
   const handleNext = () => setStep(2);
   const handleBack = () => setStep(1);
  
-
+useEffect(()=>{
+  oneSeller()
+},[])
   return (
     <main style={{backgroundColor:'white',color:'black'}} className='flex min-h-screen flex-col py-2 '>
       <PostHeader/>
 
-      <div className="max-w-3xl mx-auto px-4 py-10">
-        <h1 className="text-3xl font-bold text-center mb-8">Become a Seller on Bagsit.co.za</h1>
+      {
+        lod2 ? ( <div className="my-4 flex items-center justify-center">
+      <img
+        src="/images/loader.gif"
+       
+        className='object-contain' 
+        alt="Loading..."
+        style={{width:30 , height:30}}
+      />
+    </div>):(user ? (<div className="max-w-3xl mx-auto px-4 py-10">
+        <h1 className="text-3xl font-bold text-center mb-8">Become a Seller on Bagit.co.za</h1>
+
+        <div className="mb-4 h-3 bg-gray-200 rounded-full overflow-hidden">
+          <div
+            className={`h-full transition-all duration-500 ease-in-out ${step === 1 ? "w-1/2 bg-blue-500" : "w-full bg-green-600"}`}
+          ></div>
+        </div>
+
+        
+              <h2 className="text-xl font-semibold"> Your application to be a seller is still under review. We will email you when done.</h2>
+              
+         
+ 
+      </div>):(<div className="max-w-3xl mx-auto px-4 py-10">
+        <h1 className="text-3xl font-bold text-center mb-8">Become a Seller on Bagit.co.za</h1>
 
         <div className="mb-4 h-3 bg-gray-200 rounded-full overflow-hidden">
           <div
@@ -100,9 +149,9 @@ export default function SellPage() {
               transition={{ duration: 0.4 }}
               className="bg-white shadow-lg rounded-2xl p-6 space-y-4"
             >
-              <h2 className="text-xl font-semibold">Bagsit.co.za allows you to sell your products without stress for free</h2>
+              <h2 className="text-xl font-semibold">Bagit allows you to sell your products without stress</h2>
               <p>
-                Whether you're an established fashion brand, a student entrepreneur, or just starting out, Bagsit.co.za gives you a hassle-free platform to get your products in front of the right audience. No need to worry about setting up a website, handling payment systems, or figuring out logistics — we help streamline that for you.
+                Whether you're an established fashion brand, a student entrepreneur, or just starting out, Bagit.co.za gives you a hassle-free platform to get your products in front of the right audience. No need to worry about setting up a website, handling payment systems, or figuring out logistics — we help streamline that for you.
               </p>
               <p>
                 You focus on creating — we’ll help with the selling. Our marketplace makes it easy for customers to discover your items by occasion, vibe, and color, meaning your products are surfaced to people who are actually looking for your style.
@@ -129,12 +178,26 @@ export default function SellPage() {
               <textarea name="description" rows="4" placeholder="Tell us more about your brand or products..." value={reason} onChange={handleChangeReason} className="w-full p-2 border rounded" />
               <div className="flex justify-between">
                 <button onClick={handleBack} className="text-sm text-gray-500">Back</button>
-                <button onClick={newSeller} className="bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700">Submit</button>
+                {
+                  lod ? ( <div className="my-4 flex items-center justify-center">
+      <img
+        src="/images/loader.gif"
+       
+        className='object-contain' 
+        alt="Loading..."
+        style={{width:30 , height:30}}
+      />
+    </div>):(<button onClick={newSeller} className="bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700">Submit</button>)
+                }
+                
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </div>))
+      }
+
+      
        <>
                   
                   <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
@@ -142,10 +205,10 @@ export default function SellPage() {
                       {(onClose) => (
                         
                           error===null ? (   <>
-                          <ModalHeader className="flex flex-col gap-1 text-black">Success</ModalHeader>
+                          <ModalHeader className="flex flex-col gap-1">Success</ModalHeader>
                           <ModalBody>
                             <div style={{ padding: 32 }}>
-      <p className="text-black">Thank you for applying! Your application is being processed.</p>
+      <p>Thank you for applying! Your application is being processed.</p>
       <button className="mt-4 w-full px-4 py-2 bg-black text-white rounded-lg shadow-md hover:opacity-80 transition duration-300" onClick={() => router.back()}>Go Back</button>
     </div>
                           </ModalBody>
@@ -155,11 +218,11 @@ export default function SellPage() {
                             </Button>
                           </ModalFooter>
                         </>):(   <>
-                          <ModalHeader  className="flex flex-col gap-1 text-black">Error</ModalHeader>
+                          <ModalHeader className="flex flex-col gap-1">Error</ModalHeader>
                           <ModalBody>
                             <div>
                
-              <p className="text-black" style={{wordBreak:'break-word'}}>{error}</p>
+              <p style={{wordBreak:'break-word',}}>{error}</p>
              
                             </div>
                           </ModalBody>
