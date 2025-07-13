@@ -158,12 +158,12 @@ const handleSearch = (query) => {
           <h1 className="text-xl sm:text-2xl font-bold">|</h1>
           <a href="/login" className="text-blue-500 hover:opacity-80 text-xl sm:text-2xl font-bold">Sign In</a>
         </div>
-        <div className="relative mt-2 flex items-center justify-center overflow-hidden">
+       <div className="relative mt-2 h-6 flex items-center justify-center overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={{ opacity: 0.8, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 1 }}
               className="absolute text-lg sm:text-xl font-semibold opacity-80"
