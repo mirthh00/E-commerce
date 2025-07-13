@@ -96,7 +96,7 @@ We’ll only launch apps when they’re truly worth your time and storage, we're
               Didn’t love it? No stress — you can return your item within <strong>7 days</strong>. Same-day returns get refunded the same day. Later returns are refunded once we receive the item.
             </p>
             <p className="mt-2">
-              Just log into your account and go to <strong>My Orders → Request Return</strong>.
+              Just log into your account and go to <strong>TrackOrders → Request Return</strong>.
             </p>
             <p className="mt-2">
               Full Return Policy: <a href="/returnpolicy" className="text-blue-600 underline">Read here</a>
