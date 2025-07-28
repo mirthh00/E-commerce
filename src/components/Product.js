@@ -149,7 +149,7 @@ useEffect(()=>{
     allProducts()
 },[])
   return (
-     <div className="flex-1 w-full sm:max-w-sm" style={{marginBottom:12,marginLeft:12,marginRight:12,backgroundColor:'#eeeeee',borderRadius:8}}>
+     <div style={{marginBottom:12,marginLeft:12,marginRight:12,backgroundColor:'#eeeeee',borderRadius:8,width:'100%'}}>
     <div style={{marginTop:12,marginBottom:12,marginLeft:12,marginRight:12}}>
   
   
