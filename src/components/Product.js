@@ -149,7 +149,7 @@ useEffect(()=>{
     allProducts()
 },[])
   return (
-     <div style={{marginBottom:12,marginLeft:12,marginRight:12,backgroundColor:'#eeeeee',borderRadius:8,width:'100%'}}>
+     <div className="mb-3 ml-3 mr-3 bg-[#eeeeee] rounded-lg w-auto sm:w-auto max-sm:w-full">
     <div style={{marginTop:12,marginBottom:12,marginLeft:12,marginRight:12}}>
   
   
