@@ -155,7 +155,7 @@ useEffect(()=>{
   
 <div className="flex flex-col md:flex-row gap-6 justify-center items-start relative">
   {/* Left - Main Featured Image */}
-  <div className="flex-1 max-w-sm">
+ <div className="flex-1 w-full sm:max-w-sm">
     <p className="text-xl font-bold mb-1 opacity-75">It's giving</p>
     <p className="text-xl font-extrabold mb-2">{post.name} vibes</p>
     {
