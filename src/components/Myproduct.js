@@ -133,7 +133,7 @@ export default function Myproduct({post,me}) {
                         
                         <div className="flex-1">
                           <p className="text-base font-semibold ml-1">
-                            R{post.price} | {post.name}
+                            R{post.price} | {post.name} | Just In
                           </p>
                           {
                             randomNumber === null ? (null):(   <p className="text-sm font-medium ml-1 opacity-80 mt-2 mb-2">
