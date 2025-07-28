@@ -61,6 +61,9 @@ export default function Homeheader({user}) {
         </Button>
       </DropdownTrigger>
       <DropdownMenu aria-label="Profile Actions">
+                              <DropdownItem key="dashboa">
+          <a href="/reviews" className="text-black">View customer reviews</a>
+        </DropdownItem>
         <DropdownItem key="dashboar">
           <a href="/report?i=bugs" className="text-black">Report bugs and errors</a>
         </DropdownItem>
@@ -114,6 +117,9 @@ export default function Homeheader({user}) {
         </Button>
       </DropdownTrigger>
       <DropdownMenu aria-label="Guest Actions">
+                   <DropdownItem key="dashboa">
+          <a href="/reviews" className="text-black">View customer reviews</a>
+        </DropdownItem>
       <DropdownItem key="dashboar">
           <a href="/report?i=bugs" className="text-black">Report bugs and errors</a>
         </DropdownItem>
