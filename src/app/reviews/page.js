@@ -5,15 +5,15 @@ import { useEffect, useState } from 'react';
 // Example review data
 const reviews = [
   {
-    name: 'Nomsa Magudu.',
+    name: 'Nomsa Magudu',
     city: 'Durban',
     rating: 5,
-    text: 'Loved the sweater! Super warm and the fit was perfect.',
+    text: 'Loved the sweater! Super warm and the fit was perfect',
     image: '',
     daysAfterDelivery: 2,
   },
   {
-    name: 'Tshiamo Nkuna.',
+    name: 'Tshiamo Nkuna',
     city: 'Pretoria',
     rating: 4,
     text: 'Fast delivery and great packaging. Will definitely buy again.',
@@ -21,10 +21,10 @@ const reviews = [
     daysAfterDelivery: 3,
   },
   {
-    name: 'Craig Johnson.',
+    name: 'Craig Johnson',
     city: 'Johannesburg',
     rating: 5,
-    text: 'Didn’t expect this quality – 10/10.',
+    text: 'Didn’t expect this quality, it is simply 10/10.',
     image: '',
     daysAfterDelivery: 1,
   },
@@ -41,7 +41,7 @@ const reviews = [
 
 export default function Reviews() {
   return (
-    <main style={{backgroundColor:'white',color:'black'}} className="max-w-4xl mx-auto px-4 py-12">
+    <main style={{backgroundColor:'white',color:'black'}} className='flex min-h-screen flex-col py-2 '>
       <h1 className="text-3xl sm:text-4xl font-bold mb-4 text-center">What Our Customers Say</h1>
 
       {/* Manual Review Collection Note */}
