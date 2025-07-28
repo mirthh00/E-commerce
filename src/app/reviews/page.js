@@ -41,7 +41,7 @@ const reviews = [
 
 export default function Reviews() {
   return (
-    <main className="max-w-4xl mx-auto px-4 py-12">
+    <main style={{backgroundColor:'white',color:'black'}} className="max-w-4xl mx-auto px-4 py-12">
       <h1 className="text-3xl sm:text-4xl font-bold mb-4 text-center">What Our Customers Say</h1>
 
       {/* Manual Review Collection Note */}
