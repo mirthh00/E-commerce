@@ -156,7 +156,7 @@ useEffect(()=>{
 <div className="flex flex-col md:flex-row gap-6 justify-center items-start relative">
   {/* Left - Main Featured Image */}
  <div className="flex-1 w-full sm:max-w-sm">
-    <p className="text-xl font-bold mb-1 opacity-75">It's giving</p>
+    <p className="text-xl font-bold mb-1 opacity-75">Outfit for</p>
     <p className="text-xl font-extrabold mb-2">{post.name} vibes</p>
     {
       file === null ? (<div className="my-4 flex items-center justify-center">
@@ -178,6 +178,9 @@ useEffect(()=>{
 
 
     {/* Toggle View Button */}
+    {
+     (post.type === null || post.type===undefined) ? (null):(<p className="font-extrabold text-red mb-2 mt-2">Only {post.type} left.</p>)}
+    
     <button
       onClick={() => setVisible(!visible)}
       className="mt-4 w-full px-4 py-2 bg-black text-white rounded-lg shadow-md hover:opacity-80 transition duration-300"
