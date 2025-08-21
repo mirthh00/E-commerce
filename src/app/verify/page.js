@@ -111,7 +111,8 @@ export default function Page() {
            </ModalContent>
          </Modal>
        </>
-<input onChange={handleChangeCode} value={code} className=' my-3 ' type='text' placeholder='Enter code' style={{width:'100%',borderRadius:8,backgroundColor:'#f5f5f5',padding:8}} />
+ <p>Enter the verification code sent to your email address. Check your inbox or junk folder.</p>
+<input onChange={handleChangeCode} value={code} className=' my-3 ' type='text' placeholder='Enter verification code' style={{width:'100%',borderRadius:8,backgroundColor:'#f5f5f5',padding:8}} />
 
 <div className=' my-6'  style={{display:'flex',alignItems:'center',justifyContent:'center'}}>
 
