@@ -424,12 +424,11 @@ if (tokenFromUrl && tokenStored && tokenFromUrl === tokenStored) {
         </div>
     </div>
 <div className='flex items-center justify-between mt-3 mb-3'>
-       <p className=' font-bold'>Delivery Fee:</p>
-       <p className=' font-bold ' >R60</p>
+       <p className=' font-bold'>Free shipping & delivery</p>
       </div>
     <div className='flex items-center justify-between mt-3 mb-3'>
        <p className=' font-extrabold'>Total: ({cart.products.length} items)</p>
-       <p className=' font-extrabold ' style={{color:'#0096FF',fontSize:24}}>R{parseInt(cart.total)+60}</p>
+       <p className=' font-extrabold ' style={{color:'#0096FF',fontSize:24}}>R{parseInt(cart.total)}</p>
       </div>
       
       <label className="font-semibold">Delivery address:</label>
