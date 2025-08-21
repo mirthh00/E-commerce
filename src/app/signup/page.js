@@ -150,8 +150,8 @@ export default function Page() {
        </ModalContent>
      </Modal>
    </>
-
-    <input onChange={handleChangeEmail} value={email} className=' ' type='email' placeholder='Enter email' style={{width:'100%',borderRadius:8,backgroundColor:'#f5f5f5',padding:8}} />
+<p>Sign up to get discounts, free shipping & delivery. It does'nt take even a minute</p>
+    <input onChange={handleChangeEmail} value={email} className=' mt-3' type='email' placeholder='Enter email' style={{width:'100%',borderRadius:8,backgroundColor:'#f5f5f5',padding:8}} />
     <div style={{ position: 'relative', width: '100%' }}>
       <input
         onChange={handleChangePassword}
