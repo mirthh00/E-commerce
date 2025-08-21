@@ -91,7 +91,7 @@ export default function Page() {
            </ModalContent>
          </Modal>
        </>
-<p>Enter the email adress we must send details on how to reset your password to</p>
+<p>Enter the email address we must send details on how to reset your password to</p>
 <input onChange={handleChangeEmail} value={email} className=' ' type='text' placeholder='Enter email' style={{width:'100%',borderRadius:8,backgroundColor:'#f5f5f5',padding:8}} />
 
 
