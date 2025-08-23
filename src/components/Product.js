@@ -50,7 +50,9 @@ export default function Product({post,me}) {
       const [posts,setPosts] = useState([])
       // List all items
   const allProducts = async () =>{ 
+    
       setShowLod(true)
+    alert(post.type)
       try {
           await client.graphql({
               query: listProducts,
@@ -179,7 +181,7 @@ useEffect(()=>{
 
     {/* Toggle View Button */}
     {
-     (post.type === null || post.type===undefined) ? (null):(<p className="font-extrabold text-red mb-2 mt-2">Only {post.type} left.</p>)}
+     (post.type === null || post.type==='undefined') ? (null):(<p style={{color:'red'}} className="font-extrabold mt-2">Only {post.type} left.</p>)}
     
     <button
       onClick={() => setVisible(!visible)}
@@ -197,7 +199,7 @@ useEffect(()=>{
       <div>
         <p className="font-bold opacity-90">Limited to {post.limit} pieces only</p>
         {
-          post.status==="disapproved" ? (<p className="font-bold opacity-75">'cause you don't wear what everyone wears.</p>):(<p className="font-bold opacity-75">'cause you deserve to stand out.</p>)
+          //post.status==="disapproved" ? (<p className="font-bold opacity-75">'cause you don't wear what everyone wears.</p>):(<p className="font-bold opacity-75">'cause you deserve to stand out.</p>)
         }
         
       </div>
