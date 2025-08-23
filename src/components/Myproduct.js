@@ -140,9 +140,7 @@ export default function Myproduct({post,me}) {
   R{post.price} | {post.name} | Just In
 </p>)
 }
-                          <p className="text-base font-semibold ml-1">
-                            R{post.price} | {post.name} | Just In
-                          </p>
+                    
                           {
                             randomNumber === null ? (null):(   <p className="text-sm font-medium ml-1 opacity-80 mt-2 mb-2">
                             {randomNumber} people are viewing this.
