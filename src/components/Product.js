@@ -52,7 +52,7 @@ export default function Product({post,me}) {
   const allProducts = async () =>{ 
     
       setShowLod(true)
-    alert(post.type)
+
       try {
           await client.graphql({
               query: listProducts,
