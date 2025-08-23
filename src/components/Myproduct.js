@@ -133,7 +133,7 @@ export default function Myproduct({post,me}) {
                         
                         <div className="flex-1">
                                {
-                                    post.discount===0 ? ( <p className="text-base font-semibold ml-1">
+                                    post.discount==='0' ? ( <p className="text-base font-semibold ml-1">
                             R{post.price} | {post.name} | Just In
                           </p>) : (<p className="text-base font-semibold ml-1">
   <span className="line-through text-gray-500">R{post.discount}</span> |  
