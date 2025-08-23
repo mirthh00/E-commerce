@@ -181,11 +181,11 @@ useEffect(()=>{
 
     {/* Toggle View Button */}
     {
-     (post.type === null || post.type==='undefined') ? (null):(<p style={{color:'red'}} className="font-extrabold mt-2">Only {post.type} left.</p>)}
+     (post.type === null || post.type==='') ? (null):(<p style={{color:'red'}} className="font-bold mt-2">Only {post.type} left</p>)}
     
     <button
       onClick={() => setVisible(!visible)}
-      className="mt-4 w-full px-4 py-2 bg-black text-white rounded-lg shadow-md hover:opacity-80 transition duration-300"
+      className="mt-2 w-full px-4 py-2 bg-black text-white rounded-lg shadow-md hover:opacity-80 transition duration-300"
     >
       {visible ? "Hide" : "View more"}
     </button>
