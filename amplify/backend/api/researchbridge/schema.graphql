@@ -1,0 +1,115 @@
+# This "input" configures a global authorization rule to enable public access to
+# all models in this schema. Learn more about authorization rules here: https://docs.amplify.aws/cli/graphql/authorization-rules
+input AMPLIFY { globalAuthRule: AuthRule = { allow: public } } # FOR TESTING ONLY!
+
+type Product @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  name: String
+  description: String
+  condition: String
+  images: [String]
+  price: String
+  discount: String
+  delivery: String
+  fee: String
+  collection: String
+  address: String
+  collectionfee: String
+  type: String
+  sizes: [String]
+  tag: String
+  gender: String
+  samedaydelivery: String
+  usersID: ID! @index(name: "byUsers")
+  vibeID: ID! @index(name: "byVibe")
+}
+
+type Vibe @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  name: String
+  gender: String
+  limit: String
+  type: String
+  status: String
+  images: [String]
+  tags: [String]
+  usersID: ID! @index(name: "byUsers")
+  Products: [Product] @hasMany(indexName: "byVibe", fields: ["id"])
+}
+
+type Cart @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  products: [String]
+  usersID: ID! @index(name: "byUsers")
+  checkout: String
+  total: String
+}
+
+type Sale @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  buyer: String
+  seller: String
+  product: String
+  shipping: String
+  delivery: String
+  delivered: String
+  collection: String
+  collected: String
+  pin: String
+  usersID: ID! @index(name: "byUsers")
+  orderid: String
+  colour: String
+  size: String
+  count: Int
+  shippingfrom: String
+  estimatedelivery: String
+  estimatecollection: String
+}
+
+type Order @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  pin: String
+  product: String
+  seller: String
+  buyer: String
+  saleid: String
+  usersID: ID! @index(name: "byUsers")
+  colour: String
+  size: String
+  count: Int
+}
+
+type Seller @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  brand: String
+  products: [String]
+  reason: String
+  usersID: ID! @index(name: "byUsers")
+  status: String
+}
+
+type Users @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  email: String
+  phone: String
+  address: String
+  profile: String
+  gender: String
+  ethnicity: String
+  birthday: String
+  country: String
+  isFirstLogin: String
+  followers: [String]
+  status: String
+  products: [String]
+  account: String
+  username: String
+  fullname: String
+  interests: [String]
+  Sellers: [Seller] @hasMany(indexName: "byUsers", fields: ["id"])
+  Orders: [Order] @hasMany(indexName: "byUsers", fields: ["id"])
+  Sales: [Sale] @hasMany(indexName: "byUsers", fields: ["id"])
+  Carts: [Cart] @hasMany(indexName: "byUsers", fields: ["id"])
+  Vibes: [Vibe] @hasMany(indexName: "byUsers", fields: ["id"])
+  Products: [Product] @hasMany(indexName: "byUsers", fields: ["id"])
+}

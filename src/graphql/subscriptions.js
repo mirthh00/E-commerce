@@ -1,51 +1,6 @@
 /* eslint-disable */
 // this is an auto generated file. This will be overwritten
 
-export const onCreateSeller = /* GraphQL */ `
-  subscription OnCreateSeller($filter: ModelSubscriptionSellerFilterInput) {
-    onCreateSeller(filter: $filter) {
-      id
-      brand
-      products
-      reason
-      usersID
-      status
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onUpdateSeller = /* GraphQL */ `
-  subscription OnUpdateSeller($filter: ModelSubscriptionSellerFilterInput) {
-    onUpdateSeller(filter: $filter) {
-      id
-      brand
-      products
-      reason
-      usersID
-      status
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onDeleteSeller = /* GraphQL */ `
-  subscription OnDeleteSeller($filter: ModelSubscriptionSellerFilterInput) {
-    onDeleteSeller(filter: $filter) {
-      id
-      brand
-      products
-      reason
-      usersID
-      status
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
 export const onCreateProduct = /* GraphQL */ `
   subscription OnCreateProduct($filter: ModelSubscriptionProductFilterInput) {
     onCreateProduct(filter: $filter) {
@@ -238,216 +193,6 @@ export const onDeleteCart = /* GraphQL */ `
     }
   }
 `;
-export const onCreateNotification = /* GraphQL */ `
-  subscription OnCreateNotification(
-    $filter: ModelSubscriptionNotificationFilterInput
-  ) {
-    onCreateNotification(filter: $filter) {
-      id
-      message
-      notified
-      notifier
-      readby
-      type
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onUpdateNotification = /* GraphQL */ `
-  subscription OnUpdateNotification(
-    $filter: ModelSubscriptionNotificationFilterInput
-  ) {
-    onUpdateNotification(filter: $filter) {
-      id
-      message
-      notified
-      notifier
-      readby
-      type
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onDeleteNotification = /* GraphQL */ `
-  subscription OnDeleteNotification(
-    $filter: ModelSubscriptionNotificationFilterInput
-  ) {
-    onDeleteNotification(filter: $filter) {
-      id
-      message
-      notified
-      notifier
-      readby
-      type
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onCreateMessage = /* GraphQL */ `
-  subscription OnCreateMessage($filter: ModelSubscriptionMessageFilterInput) {
-    onCreateMessage(filter: $filter) {
-      id
-      message
-      sender
-      receiver
-      status
-      roomID
-      usersID
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onUpdateMessage = /* GraphQL */ `
-  subscription OnUpdateMessage($filter: ModelSubscriptionMessageFilterInput) {
-    onUpdateMessage(filter: $filter) {
-      id
-      message
-      sender
-      receiver
-      status
-      roomID
-      usersID
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onDeleteMessage = /* GraphQL */ `
-  subscription OnDeleteMessage($filter: ModelSubscriptionMessageFilterInput) {
-    onDeleteMessage(filter: $filter) {
-      id
-      message
-      sender
-      receiver
-      status
-      roomID
-      usersID
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onCreateRoom = /* GraphQL */ `
-  subscription OnCreateRoom($filter: ModelSubscriptionRoomFilterInput) {
-    onCreateRoom(filter: $filter) {
-      id
-      firstmember
-      secondmember
-      status
-      Messages {
-        nextToken
-        __typename
-      }
-      usersID
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onUpdateRoom = /* GraphQL */ `
-  subscription OnUpdateRoom($filter: ModelSubscriptionRoomFilterInput) {
-    onUpdateRoom(filter: $filter) {
-      id
-      firstmember
-      secondmember
-      status
-      Messages {
-        nextToken
-        __typename
-      }
-      usersID
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onDeleteRoom = /* GraphQL */ `
-  subscription OnDeleteRoom($filter: ModelSubscriptionRoomFilterInput) {
-    onDeleteRoom(filter: $filter) {
-      id
-      firstmember
-      secondmember
-      status
-      Messages {
-        nextToken
-        __typename
-      }
-      usersID
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onCreateOrder = /* GraphQL */ `
-  subscription OnCreateOrder($filter: ModelSubscriptionOrderFilterInput) {
-    onCreateOrder(filter: $filter) {
-      id
-      pin
-      product
-      seller
-      buyer
-      saleid
-      usersID
-      colour
-      size
-      count
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onUpdateOrder = /* GraphQL */ `
-  subscription OnUpdateOrder($filter: ModelSubscriptionOrderFilterInput) {
-    onUpdateOrder(filter: $filter) {
-      id
-      pin
-      product
-      seller
-      buyer
-      saleid
-      usersID
-      colour
-      size
-      count
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onDeleteOrder = /* GraphQL */ `
-  subscription OnDeleteOrder($filter: ModelSubscriptionOrderFilterInput) {
-    onDeleteOrder(filter: $filter) {
-      id
-      pin
-      product
-      seller
-      buyer
-      saleid
-      usersID
-      colour
-      size
-      count
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
 export const onCreateSale = /* GraphQL */ `
   subscription OnCreateSale($filter: ModelSubscriptionSaleFilterInput) {
     onCreateSale(filter: $filter) {
@@ -529,129 +274,102 @@ export const onDeleteSale = /* GraphQL */ `
     }
   }
 `;
-export const onCreateReview = /* GraphQL */ `
-  subscription OnCreateReview($filter: ModelSubscriptionReviewFilterInput) {
-    onCreateReview(filter: $filter) {
+export const onCreateOrder = /* GraphQL */ `
+  subscription OnCreateOrder($filter: ModelSubscriptionOrderFilterInput) {
+    onCreateOrder(filter: $filter) {
       id
-      review
-      postid
-      likes
+      pin
+      product
+      seller
+      buyer
+      saleid
       usersID
-      rating
+      colour
+      size
+      count
       createdAt
       updatedAt
       __typename
     }
   }
 `;
-export const onUpdateReview = /* GraphQL */ `
-  subscription OnUpdateReview($filter: ModelSubscriptionReviewFilterInput) {
-    onUpdateReview(filter: $filter) {
+export const onUpdateOrder = /* GraphQL */ `
+  subscription OnUpdateOrder($filter: ModelSubscriptionOrderFilterInput) {
+    onUpdateOrder(filter: $filter) {
       id
-      review
-      postid
-      likes
+      pin
+      product
+      seller
+      buyer
+      saleid
       usersID
-      rating
+      colour
+      size
+      count
       createdAt
       updatedAt
       __typename
     }
   }
 `;
-export const onDeleteReview = /* GraphQL */ `
-  subscription OnDeleteReview($filter: ModelSubscriptionReviewFilterInput) {
-    onDeleteReview(filter: $filter) {
+export const onDeleteOrder = /* GraphQL */ `
+  subscription OnDeleteOrder($filter: ModelSubscriptionOrderFilterInput) {
+    onDeleteOrder(filter: $filter) {
       id
-      review
-      postid
-      likes
+      pin
+      product
+      seller
+      buyer
+      saleid
       usersID
-      rating
+      colour
+      size
+      count
       createdAt
       updatedAt
       __typename
     }
   }
 `;
-export const onCreateRating = /* GraphQL */ `
-  subscription OnCreateRating($filter: ModelSubscriptionRatingFilterInput) {
-    onCreateRating(filter: $filter) {
+export const onCreateSeller = /* GraphQL */ `
+  subscription OnCreateSeller($filter: ModelSubscriptionSellerFilterInput) {
+    onCreateSeller(filter: $filter) {
       id
-      rating
-      postid
+      brand
+      products
+      reason
       usersID
+      status
       createdAt
       updatedAt
       __typename
     }
   }
 `;
-export const onUpdateRating = /* GraphQL */ `
-  subscription OnUpdateRating($filter: ModelSubscriptionRatingFilterInput) {
-    onUpdateRating(filter: $filter) {
+export const onUpdateSeller = /* GraphQL */ `
+  subscription OnUpdateSeller($filter: ModelSubscriptionSellerFilterInput) {
+    onUpdateSeller(filter: $filter) {
       id
-      rating
-      postid
+      brand
+      products
+      reason
       usersID
+      status
       createdAt
       updatedAt
       __typename
     }
   }
 `;
-export const onDeleteRating = /* GraphQL */ `
-  subscription OnDeleteRating($filter: ModelSubscriptionRatingFilterInput) {
-    onDeleteRating(filter: $filter) {
+export const onDeleteSeller = /* GraphQL */ `
+  subscription OnDeleteSeller($filter: ModelSubscriptionSellerFilterInput) {
+    onDeleteSeller(filter: $filter) {
       id
-      rating
-      postid
+      brand
+      products
+      reason
       usersID
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onCreateReport = /* GraphQL */ `
-  subscription OnCreateReport($filter: ModelSubscriptionReportFilterInput) {
-    onCreateReport(filter: $filter) {
-      id
-      report
-      reporter
-      reported
-      issueid
-      usersID
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onUpdateReport = /* GraphQL */ `
-  subscription OnUpdateReport($filter: ModelSubscriptionReportFilterInput) {
-    onUpdateReport(filter: $filter) {
-      id
-      report
-      reporter
-      reported
-      issueid
-      usersID
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onDeleteReport = /* GraphQL */ `
-  subscription OnDeleteReport($filter: ModelSubscriptionReportFilterInput) {
-    onDeleteReport(filter: $filter) {
-      id
-      report
-      reporter
-      reported
-      issueid
-      usersID
+      status
       createdAt
       updatedAt
       __typename
@@ -678,19 +396,7 @@ export const onCreateUsers = /* GraphQL */ `
       username
       fullname
       interests
-      Reports {
-        nextToken
-        __typename
-      }
-      Ratings {
-        nextToken
-        __typename
-      }
-      Reviews {
-        nextToken
-        __typename
-      }
-      Sales {
+      Sellers {
         nextToken
         __typename
       }
@@ -698,15 +404,11 @@ export const onCreateUsers = /* GraphQL */ `
         nextToken
         __typename
       }
-      Rooms {
+      Sales {
         nextToken
         __typename
       }
-      Messages {
-        nextToken
-        __typename
-      }
-      Cart {
+      Carts {
         nextToken
         __typename
       }
@@ -715,10 +417,6 @@ export const onCreateUsers = /* GraphQL */ `
         __typename
       }
       Products {
-        nextToken
-        __typename
-      }
-      Sellers {
         nextToken
         __typename
       }
@@ -748,19 +446,7 @@ export const onUpdateUsers = /* GraphQL */ `
       username
       fullname
       interests
-      Reports {
-        nextToken
-        __typename
-      }
-      Ratings {
-        nextToken
-        __typename
-      }
-      Reviews {
-        nextToken
-        __typename
-      }
-      Sales {
+      Sellers {
         nextToken
         __typename
       }
@@ -768,15 +454,11 @@ export const onUpdateUsers = /* GraphQL */ `
         nextToken
         __typename
       }
-      Rooms {
+      Sales {
         nextToken
         __typename
       }
-      Messages {
-        nextToken
-        __typename
-      }
-      Cart {
+      Carts {
         nextToken
         __typename
       }
@@ -785,10 +467,6 @@ export const onUpdateUsers = /* GraphQL */ `
         __typename
       }
       Products {
-        nextToken
-        __typename
-      }
-      Sellers {
         nextToken
         __typename
       }
@@ -818,19 +496,7 @@ export const onDeleteUsers = /* GraphQL */ `
       username
       fullname
       interests
-      Reports {
-        nextToken
-        __typename
-      }
-      Ratings {
-        nextToken
-        __typename
-      }
-      Reviews {
-        nextToken
-        __typename
-      }
-      Sales {
+      Sellers {
         nextToken
         __typename
       }
@@ -838,15 +504,11 @@ export const onDeleteUsers = /* GraphQL */ `
         nextToken
         __typename
       }
-      Rooms {
+      Sales {
         nextToken
         __typename
       }
-      Messages {
-        nextToken
-        __typename
-      }
-      Cart {
+      Carts {
         nextToken
         __typename
       }
@@ -858,46 +520,6 @@ export const onDeleteUsers = /* GraphQL */ `
         nextToken
         __typename
       }
-      Sellers {
-        nextToken
-        __typename
-      }
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onCreateTodo = /* GraphQL */ `
-  subscription OnCreateTodo($filter: ModelSubscriptionTodoFilterInput) {
-    onCreateTodo(filter: $filter) {
-      id
-      name
-      description
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onUpdateTodo = /* GraphQL */ `
-  subscription OnUpdateTodo($filter: ModelSubscriptionTodoFilterInput) {
-    onUpdateTodo(filter: $filter) {
-      id
-      name
-      description
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const onDeleteTodo = /* GraphQL */ `
-  subscription OnDeleteTodo($filter: ModelSubscriptionTodoFilterInput) {
-    onDeleteTodo(filter: $filter) {
-      id
-      name
-      description
       createdAt
       updatedAt
       __typename

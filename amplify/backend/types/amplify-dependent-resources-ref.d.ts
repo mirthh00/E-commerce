@@ -1,26 +1,22 @@
 export type AmplifyDependentResourcesAttributes = {
   "api": {
-    "varsitychats": {
+    "researchbridge": {
       "GraphQLAPIEndpointOutput": "string",
       "GraphQLAPIIdOutput": "string",
       "GraphQLAPIKeyOutput": "string"
     }
   },
   "auth": {
-    "varsitychatsb304fae9": {
+    "ResearchBridge": {
       "AppClientID": "string",
       "AppClientIDWeb": "string",
+      "HostedUIDomain": "string",
       "IdentityPoolId": "string",
       "IdentityPoolName": "string",
+      "OAuthMetadata": "string",
       "UserPoolArn": "string",
       "UserPoolId": "string",
       "UserPoolName": "string"
-    }
-  },
-  "storage": {
-    "s3varsitychatsstorage6a479c00": {
-      "BucketName": "string",
-      "Region": "string"
     }
   }
 }
